@@ -1,0 +1,186 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<contentHaul xmlns:a="http://www.appian.com/ae/types/2009">
+    <versionUuid>_a-0000ef63-1cd6-8000-9be8-011c48011c48_168193</versionUuid>
+    <rule>
+        <name>LAA_ApplicationPriorityScore</name>
+        <uuid>177a92ca-5683-4a40-aad6-66ea344b4bfe</uuid>
+        <description>Assigns priority scores to applications for processing queue management</description>
+        <parentUuid>39a01ec0-f6ac-4466-9b6d-cfb25708436b</parentUuid>
+        <visibility>
+            <advertise>false</advertise>
+            <hierarchy>true</hierarchy>
+            <indexable>true</indexable>
+            <quota>false</quota>
+            <searchable>true</searchable>
+            <system>false</system>
+            <unlogged>false</unlogged>
+        </visibility>
+        <definition>a!localVariables(
+  local!loanAmount: a!defaultValue(ri!loanAmount, 0),
+  local!isExisting: a!defaultValue(ri!isExistingCustomer, false()),
+  local!isPremium: a!defaultValue(ri!isPremiumCustomer, false()),
+  local!isFirstTime: a!defaultValue(ri!isFirstTimeApplicant, false()),
+  local!isExpress: a!defaultValue(ri!isExpressProcessingRequested, false()),
+  local!isComplete: a!defaultValue(ri!isCompleteApplicationSubmitted, false()),
+  local!allDocsUploaded: a!defaultValue(ri!areAllDocumentsUploaded, false()),
+  local!creditScore: a!defaultValue(ri!creditScore, 0),
+  local!isPreApproved: a!defaultValue(ri!isPreApprovedCustomer, false()),
+
+  local!baseScore: 50,
+
+  local!loanAmountPoints: if(
+    local!loanAmount &gt;= 100000, 20,
+    if(
+      and(local!loanAmount &gt;= 50000, local!loanAmount &lt;= 99999), 10,
+      if(
+        and(local!loanAmount &gt;= 25000, local!loanAmount &lt;= 49999), 5,
+        0
+      )
+    )
+  ),
+
+  local!profilePoints: sum({
+    if(local!isExisting, 15, 0),
+    if(local!isPremium, 25, 0),
+    if(local!isFirstTime, 5, 0)
+  }),
+
+  local!urgencyPoints: sum({
+    if(local!isExpress, 30, 0),
+    if(local!isComplete, 10, 0),
+    if(local!allDocsUploaded, 15, 0)
+  }),
+
+  local!creditPoints: sum({
+    if(local!creditScore &gt;= 750, 10, 0),
+    if(and(local!creditScore &gt;= 700, local!creditScore &lt;= 749), 5, 0),
+    if(local!isPreApproved, 20, 0)
+  }),
+
+  local!totalScore: sum({
+    local!baseScore,
+    local!loanAmountPoints,
+    local!profilePoints,
+    local!urgencyPoints,
+    local!creditPoints
+  }),
+
+  a!map(
+    "priorityScore": local!totalScore,
+    "priorityLevel": if(
+      local!totalScore &gt;= 90, "High Priority",
+      if(
+        and(local!totalScore &gt;= 70, local!totalScore &lt;= 89), "Medium Priority",
+        "Low Priority"
+      )
+    )
+  )
+)
+</definition>
+        <namedTypedValue>
+            <name>loanAmount</name>
+            <description>Requested loan amount for priority calculation</description>
+            <type>
+                <name>double</name>
+                <namespace>http://www.w3.org/2001/XMLSchema</namespace>
+            </type>
+        </namedTypedValue>
+        <namedTypedValue>
+            <name>isExistingCustomer</name>
+            <description>Flag indicating if applicant is an existing customer</description>
+            <type>
+                <name>boolean</name>
+                <namespace>http://www.w3.org/2001/XMLSchema</namespace>
+            </type>
+        </namedTypedValue>
+        <namedTypedValue>
+            <name>isPremiumCustomer</name>
+            <description>Flag indicating if applicant is a premium/high net worth customer</description>
+            <type>
+                <name>boolean</name>
+                <namespace>http://www.w3.org/2001/XMLSchema</namespace>
+            </type>
+        </namedTypedValue>
+        <namedTypedValue>
+            <name>isFirstTimeApplicant</name>
+            <description>Flag indicating if this is applicant's first application</description>
+            <type>
+                <name>boolean</name>
+                <namespace>http://www.w3.org/2001/XMLSchema</namespace>
+            </type>
+        </namedTypedValue>
+        <namedTypedValue>
+            <name>isExpressProcessingRequested</name>
+            <description>Flag indicating if express processing was requested</description>
+            <type>
+                <name>boolean</name>
+                <namespace>http://www.w3.org/2001/XMLSchema</namespace>
+            </type>
+        </namedTypedValue>
+        <namedTypedValue>
+            <name>isCompleteApplicationSubmitted</name>
+            <description>Flag indicating if complete application was submitted</description>
+            <type>
+                <name>boolean</name>
+                <namespace>http://www.w3.org/2001/XMLSchema</namespace>
+            </type>
+        </namedTypedValue>
+        <namedTypedValue>
+            <name>areAllDocumentsUploaded</name>
+            <description>Flag indicating if all required documents are uploaded</description>
+            <type>
+                <name>boolean</name>
+                <namespace>http://www.w3.org/2001/XMLSchema</namespace>
+            </type>
+        </namedTypedValue>
+        <namedTypedValue>
+            <name>creditScore</name>
+            <description>Applicant's credit bureau score</description>
+            <type>
+                <name>int</name>
+                <namespace>http://www.w3.org/2001/XMLSchema</namespace>
+            </type>
+        </namedTypedValue>
+        <namedTypedValue>
+            <name>isPreApprovedCustomer</name>
+            <description>Flag indicating if customer is pre-approved</description>
+            <type>
+                <name>boolean</name>
+                <namespace>http://www.w3.org/2001/XMLSchema</namespace>
+            </type>
+        </namedTypedValue>
+        <preferredEditor>legacy</preferredEditor>
+        <offlineEnabled>false</offlineEnabled>
+    </rule>
+    <roleMap public="true">
+        <role inherit="true" allowForAll="false" name="readers">
+            <users/>
+            <groups/>
+        </role>
+        <role inherit="true" allowForAll="false" name="authors">
+            <users/>
+            <groups/>
+        </role>
+        <role inherit="true" allowForAll="false" name="administrators">
+            <users>
+                <userUuid>prabu.murugaiyan@wipro.com</userUuid>
+            </users>
+            <groups/>
+        </role>
+        <role inherit="false" allowForAll="false" name="denyReaders">
+            <users/>
+            <groups/>
+        </role>
+        <role inherit="false" allowForAll="false" name="denyAuthors">
+            <users/>
+            <groups/>
+        </role>
+        <role inherit="false" allowForAll="false" name="denyAdministrators">
+            <users/>
+            <groups/>
+        </role>
+    </roleMap>
+    <history>
+        <historyInfo versionUuid="_a-0000ef63-1cd6-8000-9be8-011c48011c48_168193"/>
+    </history>
+</contentHaul>

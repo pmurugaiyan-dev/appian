@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<contentHaul xmlns:a="http://www.appian.com/ae/types/2009">
+    <versionUuid>a233850a-f2ac-4ea3-8375-a7c6c6115423</versionUuid>
+    <interface>
+        <name>LAA_CMPT_LandingPageTaskCard</name>
+        <uuid>36e2ab88-0882-425b-a7c0-3a9a2a5cd1f0</uuid>
+        <description>Main landing page for loan applicants to submit applications and track status</description>
+        <parentUuid>39a01ec0-f6ac-4466-9b6d-cfb25708436b</parentUuid>
+        <visibility>
+            <advertise>false</advertise>
+            <hierarchy>true</hierarchy>
+            <indexable>true</indexable>
+            <quota>false</quota>
+            <searchable>true</searchable>
+            <system>false</system>
+            <unlogged>false</unlogged>
+        </visibility>
+        <definition>#"SYSTEM_SYSRULES_cardLayout"(
+  contents: {
+    #"SYSTEM_SYSRULES_richTextDisplayField"(
+      labelPosition: "COLLAPSED",
+      value: {
+        #"SYSTEM_SYSRULES_richTextItem_v1"(
+          text: ri!task.label,
+          color: "ACCENT",
+          style: "STRONG"
+        )
+      },
+      marginBelow: "NONE",
+      preventWrapping: true
+    ),
+    #"SYSTEM_SYSRULES_sideBySideLayout"(
+      items: {
+        #"SYSTEM_SYSRULES_sideBySideItem"(
+          item: #"SYSTEM_SYSRULES_richTextDisplayField"(
+            labelPosition: "COLLAPSED",
+            value: {
+              #"SYSTEM_SYSRULES_richTextIcon"(
+                icon: "hand-o-right",
+                color: "SECONDARY",
+                size: "SMALL"
+              ),
+              " ",
+              #"SYSTEM_SYSRULES_richTextItem_v1"(
+                text: ri!task.assignees,
+                size: "SMALL"
+              )
+            },
+            preventWrapping: true
+          )
+        ),
+        #"SYSTEM_SYSRULES_sideBySideItem"(
+          width: "MINIMIZE",
+          item: #"SYSTEM_SYSRULES_richTextDisplayField"(
+            labelPosition: "COLLAPSED",
+            value: {
+              #"SYSTEM_SYSRULES_richTextItem_v1"(
+                text: ri!task.assignedDate,
+                color: "SECONDARY",
+                size: "SMALL"
+              )
+            }
+          )
+        )
+      },
+      alignVertical: "MIDDLE"
+    )
+  },
+  shape: "SEMI_ROUNDED",
+  marginBelow: "STANDARD",
+  link: #"SYSTEM_SYSRULES_dynamicLink"(
+
+  )
+)</definition>
+        <namedTypedValue>
+            <name>task</name>
+            <type>
+                <name>Map</name>
+                <namespace>http://www.appian.com/ae/types/2009</namespace>
+            </type>
+        </namedTypedValue>
+        <preferredEditor>interface</preferredEditor>
+        <offlineEnabled>false</offlineEnabled>
+        <isCustom>false</isCustom>
+    </interface>
+    <roleMap public="true">
+        <role inherit="true" allowForAll="false" name="readers">
+            <users/>
+            <groups/>
+        </role>
+        <role inherit="true" allowForAll="false" name="authors">
+            <users/>
+            <groups/>
+        </role>
+        <role inherit="true" allowForAll="false" name="administrators">
+            <users/>
+            <groups/>
+        </role>
+        <role inherit="false" allowForAll="false" name="denyReaders">
+            <users/>
+            <groups/>
+        </role>
+        <role inherit="false" allowForAll="false" name="denyAuthors">
+            <users/>
+            <groups/>
+        </role>
+        <role inherit="false" allowForAll="false" name="denyAdministrators">
+            <users/>
+            <groups/>
+        </role>
+    </roleMap>
+    <history>
+        <historyInfo versionUuid="a233850a-f2ac-4ea3-8375-a7c6c6115423"/>
+    </history>
+</contentHaul>

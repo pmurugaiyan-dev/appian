@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<contentHaul xmlns:a="http://www.appian.com/ae/types/2009">
+    <versionUuid>_a-0000ef63-1cd6-8000-9be8-011c48011c48_168223</versionUuid>
+    <rule>
+        <name>LAA_MaximumLoanAmountCalculator</name>
+        <uuid>cc259f46-0b1f-44e8-ac2a-6e0fd85cebc9</uuid>
+        <description>Calculates the maximum loan amount an applicant can receive based on income and existing obligations</description>
+        <parentUuid>39a01ec0-f6ac-4466-9b6d-cfb25708436b</parentUuid>
+        <visibility>
+            <advertise>false</advertise>
+            <hierarchy>true</hierarchy>
+            <indexable>true</indexable>
+            <quota>false</quota>
+            <searchable>true</searchable>
+            <system>false</system>
+            <unlogged>false</unlogged>
+        </visibility>
+        <definition>a!localVariables(
+  local!annualIncome: a!defaultValue(ri!annualIncome, 0),
+  local!existingObligations: a!defaultValue(ri!existingMonthlyObligations, 0),
+  local!creditScore: a!defaultValue(ri!creditScore, 0),
+  local!tenure: a!defaultValue(ri!loanTenureMonths, 60),
+
+  local!monthlyGrossIncome: if(
+    local!annualIncome = 0,
+    0,
+    local!annualIncome / 12
+  ),
+
+  local!affordableEMI: if(
+    local!monthlyGrossIncome = 0,
+    0,
+    max(0, (local!monthlyGrossIncome * 0.40) - local!existingObligations)
+  ),
+
+  local!annualInterestRate: a!match(
+    value: local!creditScore,
+    whenTrue: fv!value &gt;= 750,
+    then: 8.5,
+    whenTrue: fv!value &gt;= 700,
+    then: 9.5,
+    whenTrue: fv!value &gt;= 650,
+    then: 11.0,
+    whenTrue: fv!value &gt;= 600,
+    then: 13.0,
+    default: 13.0
+  ),
+
+  local!monthlyInterestRate: local!annualInterestRate / 12 / 100,
+
+  local!maxLoanAmount: if(
+    or(local!affordableEMI = 0, local!monthlyInterestRate = 0),
+    0,
+    round(
+      local!affordableEMI * 
+      ((1 - power(1 + local!monthlyInterestRate, -local!tenure)) / local!monthlyInterestRate),
+      2
+    )
+  ),
+
+  max(0, local!maxLoanAmount)
+)
+</definition>
+        <namedTypedValue>
+            <name>annualIncome</name>
+            <description>Applicant's annual income in dollars</description>
+            <type>
+                <name>double</name>
+                <namespace>http://www.w3.org/2001/XMLSchema</namespace>
+            </type>
+        </namedTypedValue>
+        <namedTypedValue>
+            <name>existingMonthlyObligations</name>
+            <description>Total existing monthly obligations including EMIs and credit card payments</description>
+            <type>
+                <name>double</name>
+                <namespace>http://www.w3.org/2001/XMLSchema</namespace>
+            </type>
+        </namedTypedValue>
+        <namedTypedValue>
+            <name>creditScore</name>
+            <description>Applicant's credit bureau score</description>
+            <type>
+                <name>int</name>
+                <namespace>http://www.w3.org/2001/XMLSchema</namespace>
+            </type>
+        </namedTypedValue>
+        <namedTypedValue>
+            <name>loanTenureMonths</name>
+            <description>Desired loan tenure in months, defaults to 60 if not provided</description>
+            <type>
+                <name>int</name>
+                <namespace>http://www.w3.org/2001/XMLSchema</namespace>
+            </type>
+        </namedTypedValue>
+        <preferredEditor>legacy</preferredEditor>
+        <offlineEnabled>false</offlineEnabled>
+    </rule>
+    <roleMap public="true">
+        <role inherit="true" allowForAll="false" name="readers">
+            <users/>
+            <groups/>
+        </role>
+        <role inherit="true" allowForAll="false" name="authors">
+            <users/>
+            <groups/>
+        </role>
+        <role inherit="true" allowForAll="false" name="administrators">
+            <users>
+                <userUuid>prabu.murugaiyan@wipro.com</userUuid>
+            </users>
+            <groups/>
+        </role>
+        <role inherit="false" allowForAll="false" name="denyReaders">
+            <users/>
+            <groups/>
+        </role>
+        <role inherit="false" allowForAll="false" name="denyAuthors">
+            <users/>
+            <groups/>
+        </role>
+        <role inherit="false" allowForAll="false" name="denyAdministrators">
+            <users/>
+            <groups/>
+        </role>
+    </roleMap>
+    <history>
+        <historyInfo versionUuid="_a-0000ef63-1cd6-8000-9be8-011c48011c48_168223"/>
+    </history>
+</contentHaul>

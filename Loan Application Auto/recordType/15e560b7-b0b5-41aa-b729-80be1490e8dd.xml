@@ -1,0 +1,567 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<recordTypeHaul xmlns:a="http://www.appian.com/ae/types/2009" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <versionUuid>365d9069-f8fc-46bd-8319-1c48d2901861</versionUuid>
+  <recordType a:uuid="15e560b7-b0b5-41aa-b729-80be1490e8dd" name="LAA Notification">
+    <a:pluralName>LAA Notifications</a:pluralName>
+    <a:description>Stores data about Notifications.</a:description>
+    <a:urlStub>ejGLCA</a:urlStub>
+    <a:source xsi:type="a:RecordsReplica"/>
+    <a:listViewTemplateExpr>#"SYSTEM_SYSRULES_recordGridField"(
+  columns: {
+    #"SYSTEM_SYSRULES_gridColumn"(
+      label: "Notification Id",
+      value: #"SYSTEM_SYSRULES_richTextDisplayField"(
+        value: {
+          #"SYSTEM_SYSRULES_richTextItem_v1"(
+            text: if(
+              fv!row[#"urn:appian:record-field:v1:15e560b7-b0b5-41aa-b729-80be1490e8dd/afcfdfdf-6029-47bb-82fa-c1520810583e"] &lt; 100000,
+              text(
+                fv!row[#"urn:appian:record-field:v1:15e560b7-b0b5-41aa-b729-80be1490e8dd/afcfdfdf-6029-47bb-82fa-c1520810583e"],
+                "#00000"
+              ),
+              fv!row[#"urn:appian:record-field:v1:15e560b7-b0b5-41aa-b729-80be1490e8dd/afcfdfdf-6029-47bb-82fa-c1520810583e"]
+            ),
+            link: #"SYSTEM_SYSRULES_recordLink"(
+              recordType: #"urn:appian:record-type:v1:15e560b7-b0b5-41aa-b729-80be1490e8dd",
+              identifier: fv!identifier
+            ),
+            linkStyle: "STANDALONE"
+          )
+        }
+      ),
+      sortField: #"urn:appian:record-field:v1:15e560b7-b0b5-41aa-b729-80be1490e8dd/afcfdfdf-6029-47bb-82fa-c1520810583e"
+    ),
+    #"SYSTEM_SYSRULES_gridColumn"(
+      label: "Loan Application",
+      value: a!defaultValue(fv!row[#"urn:appian:record-field:v1:15e560b7-b0b5-41aa-b729-80be1490e8dd/0e9a64d2-2b23-418c-a4cf-cfcbc0f9b6e9/53f8aed4-84ef-4240-a0c6-a21355d8b123"], "–"),
+      sortField: #"urn:appian:record-field:v1:15e560b7-b0b5-41aa-b729-80be1490e8dd/0e9a64d2-2b23-418c-a4cf-cfcbc0f9b6e9/53f8aed4-84ef-4240-a0c6-a21355d8b123"
+    ),
+    #"SYSTEM_SYSRULES_gridColumn"(
+      label: "User",
+      value: a!defaultValue(fv!row[#"urn:appian:record-field:v1:15e560b7-b0b5-41aa-b729-80be1490e8dd/51c7e27e-ec48-4b7f-8ed2-2a3a2d3d8db5/494355c4-c182-4fac-8515-11d7fe213f75"], "–"),
+      sortField: #"urn:appian:record-field:v1:15e560b7-b0b5-41aa-b729-80be1490e8dd/51c7e27e-ec48-4b7f-8ed2-2a3a2d3d8db5/494355c4-c182-4fac-8515-11d7fe213f75"
+    ),
+    #"SYSTEM_SYSRULES_gridColumn"(
+      label: "Ref Delivery Status",
+      value: a!defaultValue(fv!row[#"urn:appian:record-field:v1:15e560b7-b0b5-41aa-b729-80be1490e8dd/6c9a6cf7-e0d7-483c-bd13-b3616bf1951d/7364b185-8671-400d-bc4c-7c81dd0ff4dd"], "–"),
+      sortField: #"urn:appian:record-field:v1:15e560b7-b0b5-41aa-b729-80be1490e8dd/6c9a6cf7-e0d7-483c-bd13-b3616bf1951d/7364b185-8671-400d-bc4c-7c81dd0ff4dd"
+    ),
+    #"SYSTEM_SYSRULES_gridColumn"(
+      label: "Ref Notification Type",
+      value: a!defaultValue(fv!row[#"urn:appian:record-field:v1:15e560b7-b0b5-41aa-b729-80be1490e8dd/e8891a80-551d-4604-90fa-70bc30ba70eb/8e72486d-dc88-4355-b358-2f6961fcc739"], "–"),
+      sortField: #"urn:appian:record-field:v1:15e560b7-b0b5-41aa-b729-80be1490e8dd/e8891a80-551d-4604-90fa-70bc30ba70eb/8e72486d-dc88-4355-b358-2f6961fcc739"
+    ),
+    #"SYSTEM_SYSRULES_gridColumn"(
+      label: "Sent Date",
+      value: if(
+        isnull(fv!row[#"urn:appian:record-field:v1:15e560b7-b0b5-41aa-b729-80be1490e8dd/f1bc8341-7c4b-45f8-b12b-3836b2915ea1"]),
+        "–",
+        datetext(fv!row[#"urn:appian:record-field:v1:15e560b7-b0b5-41aa-b729-80be1490e8dd/f1bc8341-7c4b-45f8-b12b-3836b2915ea1"], "default")
+      ),
+      sortField: #"urn:appian:record-field:v1:15e560b7-b0b5-41aa-b729-80be1490e8dd/f1bc8341-7c4b-45f8-b12b-3836b2915ea1",
+      align: "END",
+      width: "NARROW_PLUS"
+    ),
+    #"SYSTEM_SYSRULES_gridColumn"(
+      label: "Is Active",
+      value: if(
+        isnull(fv!row[#"urn:appian:record-field:v1:15e560b7-b0b5-41aa-b729-80be1490e8dd/8593a58e-dfa2-4364-98bb-6de2e83f8b07"]),
+        "–",
+        #"SYSTEM_SYSRULES_richTextDisplayField"(
+          value: if(
+            fv!row[#"urn:appian:record-field:v1:15e560b7-b0b5-41aa-b729-80be1490e8dd/8593a58e-dfa2-4364-98bb-6de2e83f8b07"],
+            #"SYSTEM_SYSRULES_richTextIcon"(
+              icon: "check",
+              altText: "Yes",
+              color: "#138901"
+            ),
+            #"SYSTEM_SYSRULES_richTextIcon"(
+              icon: "times",
+              altText: "No",
+              color: "SECONDARY"
+            )
+          )
+        )
+      ),
+      sortField: #"urn:appian:record-field:v1:15e560b7-b0b5-41aa-b729-80be1490e8dd/8593a58e-dfa2-4364-98bb-6de2e83f8b07",
+      align: "CENTER"
+    ),
+    #"SYSTEM_SYSRULES_gridColumn"(
+      label: "Created",
+      value: #"SYSTEM_SYSRULES_richTextDisplayField"(
+        value: a!localVariables(
+          local!isUserValueBlank: isnull(fv!row[#"urn:appian:record-field:v1:15e560b7-b0b5-41aa-b729-80be1490e8dd/da7292e0-dfd1-4010-9c1e-e80d7be096fb/SYSTEM_RECORD_TYPE_USER_FIELD_username"]),
+          local!isTimeValueBlank: isnull(fv!row[#"urn:appian:record-field:v1:15e560b7-b0b5-41aa-b729-80be1490e8dd/775e2720-ade8-4bda-921a-9d205fe13c0f"]),
+          if(
+            and(
+              local!isUserValueBlank,
+              local!isTimeValueBlank
+            ),
+            "–",
+            {
+              if(
+                local!isTimeValueBlank,
+                "–",
+                datetext(fv!row[#"urn:appian:record-field:v1:15e560b7-b0b5-41aa-b729-80be1490e8dd/775e2720-ade8-4bda-921a-9d205fe13c0f"], "default")
+              ),
+              char(10),
+              #"SYSTEM_SYSRULES_richTextItem_v1"(
+                text: if(
+                  local!isUserValueBlank,
+                  "–",
+                  user(fv!row[#"urn:appian:record-field:v1:15e560b7-b0b5-41aa-b729-80be1490e8dd/da7292e0-dfd1-4010-9c1e-e80d7be096fb/SYSTEM_RECORD_TYPE_USER_FIELD_username"], "firstName") &amp; " " &amp; user(fv!row[#"urn:appian:record-field:v1:15e560b7-b0b5-41aa-b729-80be1490e8dd/da7292e0-dfd1-4010-9c1e-e80d7be096fb/SYSTEM_RECORD_TYPE_USER_FIELD_username"], "lastName")
+                ),
+                color: "SECONDARY"
+              )
+            }
+          )
+        )
+      ),
+      sortField: #"urn:appian:record-field:v1:15e560b7-b0b5-41aa-b729-80be1490e8dd/775e2720-ade8-4bda-921a-9d205fe13c0f",
+      align: "START",
+      width: "NARROW_PLUS"
+    ),
+    #"SYSTEM_SYSRULES_gridColumn"(
+      label: "Modified",
+      value: #"SYSTEM_SYSRULES_richTextDisplayField"(
+        value: a!localVariables(
+          local!isUserValueBlank: isnull(fv!row[#"urn:appian:record-field:v1:15e560b7-b0b5-41aa-b729-80be1490e8dd/8cc0ce1b-39fd-4b58-8ee8-aacb39f53260/SYSTEM_RECORD_TYPE_USER_FIELD_username"]),
+          local!isTimeValueBlank: isnull(fv!row[#"urn:appian:record-field:v1:15e560b7-b0b5-41aa-b729-80be1490e8dd/b0e9f114-6fe9-4833-af11-7275a10636aa"]),
+          if(
+            and(
+              local!isUserValueBlank,
+              local!isTimeValueBlank
+            ),
+            "–",
+            {
+              if(
+                local!isTimeValueBlank,
+                "–",
+                datetext(fv!row[#"urn:appian:record-field:v1:15e560b7-b0b5-41aa-b729-80be1490e8dd/b0e9f114-6fe9-4833-af11-7275a10636aa"], "default")
+              ),
+              char(10),
+              #"SYSTEM_SYSRULES_richTextItem_v1"(
+                text: if(
+                  local!isUserValueBlank,
+                  "–",
+                  user(fv!row[#"urn:appian:record-field:v1:15e560b7-b0b5-41aa-b729-80be1490e8dd/8cc0ce1b-39fd-4b58-8ee8-aacb39f53260/SYSTEM_RECORD_TYPE_USER_FIELD_username"], "firstName") &amp; " " &amp; user(fv!row[#"urn:appian:record-field:v1:15e560b7-b0b5-41aa-b729-80be1490e8dd/8cc0ce1b-39fd-4b58-8ee8-aacb39f53260/SYSTEM_RECORD_TYPE_USER_FIELD_username"], "lastName")
+                ),
+                color: "SECONDARY"
+              )
+            }
+          )
+        )
+      ),
+      sortField: #"urn:appian:record-field:v1:15e560b7-b0b5-41aa-b729-80be1490e8dd/b0e9f114-6fe9-4833-af11-7275a10636aa",
+      align: "START",
+      width: "NARROW_PLUS"
+    )
+  },
+  pageSize: 50,
+  borderStyle: "LIGHT",
+  shadeAlternateRows: false
+)</a:listViewTemplateExpr>
+    <a:fieldCfg a:uuid="81fa109e-c4f5-4796-84b7-77d979c6493e" name="LAA Loan Application">
+      <a:description/>
+      <a:sourceRef>0e9a64d2-2b23-418c-a4cf-cfcbc0f9b6e9/ee88591c-7378-4f40-a76c-569bac1f7779</a:sourceRef>
+      <a:isSortable>false</a:isSortable>
+      <a:isSearchable>false</a:isSearchable>
+      <a:isFacet>true</a:isFacet>
+      <a:facetType>CUSTOM_BUCKETS_CLOSED</a:facetType>
+      <a:isExclusiveFacet>true</a:isExclusiveFacet>
+      <a:facetLabelExpr>"Loan Application"</a:facetLabelExpr>
+      <a:sortOrderIndex>0</a:sortOrderIndex>
+      <a:facetOrderIndex>0</a:facetOrderIndex>
+      <a:visibilityExpr/>
+      <a:defaultOptionExpr/>
+      <a:allowMultipleSelections>true</a:allowMultipleSelections>
+      <a:relatedRecordFieldUuid>0e9a64d2-2b23-418c-a4cf-cfcbc0f9b6e9/ee88591c-7378-4f40-a76c-569bac1f7779</a:relatedRecordFieldUuid>
+      <a:relatedRecordUserFilterSort>ASCENDING</a:relatedRecordUserFilterSort>
+    </a:fieldCfg>
+    <a:fieldCfg a:uuid="9a68e8d1-e94f-486a-9216-151fcf9db5bd" name="LAA Ref Delivery Status">
+      <a:description/>
+      <a:sourceRef>6c9a6cf7-e0d7-483c-bd13-b3616bf1951d/7364b185-8671-400d-bc4c-7c81dd0ff4dd</a:sourceRef>
+      <a:isSortable>false</a:isSortable>
+      <a:isSearchable>false</a:isSearchable>
+      <a:isFacet>true</a:isFacet>
+      <a:facetType>CUSTOM_BUCKETS_CLOSED</a:facetType>
+      <a:isExclusiveFacet>true</a:isExclusiveFacet>
+      <a:facetLabelExpr>"Ref Delivery Status"</a:facetLabelExpr>
+      <a:sortOrderIndex>0</a:sortOrderIndex>
+      <a:facetOrderIndex>0</a:facetOrderIndex>
+      <a:visibilityExpr/>
+      <a:defaultOptionExpr/>
+      <a:allowMultipleSelections>true</a:allowMultipleSelections>
+      <a:relatedRecordFieldUuid>6c9a6cf7-e0d7-483c-bd13-b3616bf1951d/7364b185-8671-400d-bc4c-7c81dd0ff4dd</a:relatedRecordFieldUuid>
+      <a:relatedRecordUserFilterSort>ASCENDING</a:relatedRecordUserFilterSort>
+    </a:fieldCfg>
+    <a:fieldCfg a:uuid="a50e49d2-4b5e-466a-a66f-66de4c87a244" name="LAA Ref Notification Type">
+      <a:description/>
+      <a:sourceRef>e8891a80-551d-4604-90fa-70bc30ba70eb/8e72486d-dc88-4355-b358-2f6961fcc739</a:sourceRef>
+      <a:isSortable>false</a:isSortable>
+      <a:isSearchable>false</a:isSearchable>
+      <a:isFacet>true</a:isFacet>
+      <a:facetType>CUSTOM_BUCKETS_CLOSED</a:facetType>
+      <a:isExclusiveFacet>true</a:isExclusiveFacet>
+      <a:facetLabelExpr>"Ref Notification Type"</a:facetLabelExpr>
+      <a:sortOrderIndex>0</a:sortOrderIndex>
+      <a:facetOrderIndex>0</a:facetOrderIndex>
+      <a:visibilityExpr/>
+      <a:defaultOptionExpr/>
+      <a:allowMultipleSelections>true</a:allowMultipleSelections>
+      <a:relatedRecordFieldUuid>e8891a80-551d-4604-90fa-70bc30ba70eb/8e72486d-dc88-4355-b358-2f6961fcc739</a:relatedRecordFieldUuid>
+      <a:relatedRecordUserFilterSort>ASCENDING</a:relatedRecordUserFilterSort>
+    </a:fieldCfg>
+    <a:fieldCfg a:uuid="99863efc-db2d-4a11-88d8-24f24f3f47aa" name="LAA User">
+      <a:description/>
+      <a:sourceRef>51c7e27e-ec48-4b7f-8ed2-2a3a2d3d8db5/494355c4-c182-4fac-8515-11d7fe213f75</a:sourceRef>
+      <a:isSortable>false</a:isSortable>
+      <a:isSearchable>false</a:isSearchable>
+      <a:isFacet>true</a:isFacet>
+      <a:facetType>CUSTOM_BUCKETS_CLOSED</a:facetType>
+      <a:isExclusiveFacet>true</a:isExclusiveFacet>
+      <a:facetLabelExpr>"User"</a:facetLabelExpr>
+      <a:sortOrderIndex>0</a:sortOrderIndex>
+      <a:facetOrderIndex>0</a:facetOrderIndex>
+      <a:visibilityExpr/>
+      <a:defaultOptionExpr/>
+      <a:allowMultipleSelections>true</a:allowMultipleSelections>
+      <a:relatedRecordFieldUuid>51c7e27e-ec48-4b7f-8ed2-2a3a2d3d8db5/494355c4-c182-4fac-8515-11d7fe213f75</a:relatedRecordFieldUuid>
+      <a:relatedRecordUserFilterSort>ASCENDING</a:relatedRecordUserFilterSort>
+    </a:fieldCfg>
+    <a:detailViewCfg>
+      <a:nameExpr>a!rtd_getDefaultSummaryViewName()</a:nameExpr>
+      <a:uiExpr>rule!LAA_NotificationSummary(rv!record)</a:uiExpr>
+      <a:visibilityExpr>fn!true()</a:visibilityExpr>
+      <a:urlStub>summary</a:urlStub>
+      <a:recordActionLaunchType>SAME_TAB</a:recordActionLaunchType>
+      <a:recordUiSecurityType>EXPRESSION</a:recordUiSecurityType>
+    </a:detailViewCfg>
+    <a:isSystem>false</a:isSystem>
+    <a:titleExpr>rv!record['recordType!{15e560b7-b0b5-41aa-b729-80be1490e8dd}LAA Notification.fields.{68ae61e8-4256-4be3-8eaf-f2df62b6be69}message']</a:titleExpr>
+    <a:layoutType>GRID</a:layoutType>
+    <a:security>16383</a:security>
+    <a:hideLatestNews>false</a:hideLatestNews>
+    <a:hideNewsView>false</a:hideNewsView>
+    <a:hideRelatedActionsView>false</a:hideRelatedActionsView>
+    <a:isExportable>true</a:isExportable>
+    <a:recordRelationshipCfg>
+      <uuid>51c7e27e-ec48-4b7f-8ed2-2a3a2d3d8db5</uuid>
+      <relationshipName>user</relationshipName>
+      <targetRecordTypeUuid>8ebce148-70a3-41d6-b517-20281f50cfe1</targetRecordTypeUuid>
+      <relationshipType>MANY_TO_ONE</relationshipType>
+      <relationshipData>{"sourceRecordTypeFieldUuid":"d62a0014-b425-470a-ad99-555d78e239eb","targetRecordTypeFieldUuid":"279a2266-edda-4795-a575-1cf425f8f3a7","relationshipOperator":"1"}</relationshipData>
+      <updateBehavior>NON_CASCADING</updateBehavior>
+    </a:recordRelationshipCfg>
+    <a:recordRelationshipCfg>
+      <uuid>e8891a80-551d-4604-90fa-70bc30ba70eb</uuid>
+      <relationshipName>refNotificationType</relationshipName>
+      <targetRecordTypeUuid>1dc87ea2-ca2f-4518-bb4d-3c1c1cd9700e</targetRecordTypeUuid>
+      <relationshipType>MANY_TO_ONE</relationshipType>
+      <relationshipData>{"sourceRecordTypeFieldUuid":"08989d34-80f6-4712-98c2-02b36a3f994b","targetRecordTypeFieldUuid":"e9514b2e-f046-4a42-8360-bc2c08cc3269","relationshipOperator":"1"}</relationshipData>
+      <updateBehavior>NON_CASCADING</updateBehavior>
+    </a:recordRelationshipCfg>
+    <a:recordRelationshipCfg>
+      <uuid>8cc0ce1b-39fd-4b58-8ee8-aacb39f53260</uuid>
+      <relationshipName>modifiedByUser</relationshipName>
+      <targetRecordTypeUuid>SYSTEM_RECORD_TYPE_USER</targetRecordTypeUuid>
+      <relationshipType>MANY_TO_ONE</relationshipType>
+      <relationshipData>{"sourceRecordTypeFieldUuid":"c5dfe832-996f-425c-93b3-e7cf7cf2f81b","targetRecordTypeFieldUuid":"SYSTEM_RECORD_TYPE_USER_FIELD_username","relationshipOperator":"1"}</relationshipData>
+      <updateBehavior>NON_CASCADING</updateBehavior>
+    </a:recordRelationshipCfg>
+    <a:recordRelationshipCfg>
+      <uuid>da7292e0-dfd1-4010-9c1e-e80d7be096fb</uuid>
+      <relationshipName>createdByUser</relationshipName>
+      <targetRecordTypeUuid>SYSTEM_RECORD_TYPE_USER</targetRecordTypeUuid>
+      <relationshipType>MANY_TO_ONE</relationshipType>
+      <relationshipData>{"sourceRecordTypeFieldUuid":"3db1bd78-c0fa-4c36-8d16-aec1b319f2d8","targetRecordTypeFieldUuid":"SYSTEM_RECORD_TYPE_USER_FIELD_username","relationshipOperator":"1"}</relationshipData>
+      <updateBehavior>NON_CASCADING</updateBehavior>
+    </a:recordRelationshipCfg>
+    <a:recordRelationshipCfg>
+      <uuid>6c9a6cf7-e0d7-483c-bd13-b3616bf1951d</uuid>
+      <relationshipName>refDeliveryStatus</relationshipName>
+      <targetRecordTypeUuid>66a6c05a-2a0b-4b5b-8711-be5673dbe24f</targetRecordTypeUuid>
+      <relationshipType>MANY_TO_ONE</relationshipType>
+      <relationshipData>{"sourceRecordTypeFieldUuid":"a0032ec5-6cb5-40c7-9fee-b9aad7761442","targetRecordTypeFieldUuid":"5b20c22e-bf36-4e4c-bc81-de7af83b8fc5","relationshipOperator":"1"}</relationshipData>
+      <updateBehavior>NON_CASCADING</updateBehavior>
+    </a:recordRelationshipCfg>
+    <a:recordRelationshipCfg>
+      <uuid>0e9a64d2-2b23-418c-a4cf-cfcbc0f9b6e9</uuid>
+      <relationshipName>loanApplication</relationshipName>
+      <targetRecordTypeUuid>b4746a9d-830f-4305-a131-77b29f308d58</targetRecordTypeUuid>
+      <relationshipType>MANY_TO_ONE</relationshipType>
+      <relationshipData>{"sourceRecordTypeFieldUuid":"3721e5cb-ace8-4020-a240-460db36ab019","targetRecordTypeFieldUuid":"037ab107-19db-4add-96d9-0cf96e0c1656","relationshipOperator":"1"}</relationshipData>
+      <updateBehavior>NON_CASCADING</updateBehavior>
+    </a:recordRelationshipCfg>
+    <a:listAutoRefreshInterval>0.0</a:listAutoRefreshInterval>
+    <a:sourceConfiguration>
+      <sourceUuid>LAA_NOTIFICATION@jdbc/Appian</sourceUuid>
+      <sourceType>RDBMS_TABLE</sourceType>
+      <sourceSubType>NONE</sourceSubType>
+      <friendlyName>LAA Notification</friendlyName>
+      <field>
+        <uuid>afcfdfdf-6029-47bb-82fa-c1520810583e</uuid>
+        <type>{http://www.appian.com/ae/types/2009}Integer</type>
+        <sourceFieldName>NOTIFICATION_ID</sourceFieldName>
+        <sourceFieldType>INTEGER</sourceFieldType>
+        <fieldName>notificationId</fieldName>
+        <displayName>notificationId</displayName>
+        <isRecordId>true</isRecordId>
+        <isUnique>true</isUnique>
+        <isCustomField>false</isCustomField>
+        <customFieldExpr xsi:nil="true"/>
+        <fieldCalculationType>NA</fieldCalculationType>
+        <fieldTemplateType>NA</fieldTemplateType>
+        <isIndexable>false</isIndexable>
+        <subType>NA</subType>
+        <displayNameSource>STATIC</displayNameSource>
+        <descriptionSource>STATIC</descriptionSource>
+        <isHidden>false</isHidden>
+      </field>
+      <field>
+        <uuid>3721e5cb-ace8-4020-a240-460db36ab019</uuid>
+        <type>{http://www.appian.com/ae/types/2009}Integer</type>
+        <sourceFieldName>APPLICATION_ID</sourceFieldName>
+        <sourceFieldType>INTEGER</sourceFieldType>
+        <fieldName>applicationId</fieldName>
+        <displayName>applicationId</displayName>
+        <isRecordId>false</isRecordId>
+        <isUnique>false</isUnique>
+        <isCustomField>false</isCustomField>
+        <customFieldExpr xsi:nil="true"/>
+        <fieldCalculationType>NA</fieldCalculationType>
+        <fieldTemplateType>NA</fieldTemplateType>
+        <isIndexable>false</isIndexable>
+        <subType>NA</subType>
+        <displayNameSource>STATIC</displayNameSource>
+        <descriptionSource>STATIC</descriptionSource>
+        <isHidden>false</isHidden>
+      </field>
+      <field>
+        <uuid>d62a0014-b425-470a-ad99-555d78e239eb</uuid>
+        <type>{http://www.appian.com/ae/types/2009}Integer</type>
+        <sourceFieldName>USER_ID</sourceFieldName>
+        <sourceFieldType>INTEGER</sourceFieldType>
+        <fieldName>userId</fieldName>
+        <displayName>userId</displayName>
+        <isRecordId>false</isRecordId>
+        <isUnique>false</isUnique>
+        <isCustomField>false</isCustomField>
+        <customFieldExpr xsi:nil="true"/>
+        <fieldCalculationType>NA</fieldCalculationType>
+        <fieldTemplateType>NA</fieldTemplateType>
+        <isIndexable>false</isIndexable>
+        <subType>NA</subType>
+        <displayNameSource>STATIC</displayNameSource>
+        <descriptionSource>STATIC</descriptionSource>
+        <isHidden>false</isHidden>
+      </field>
+      <field>
+        <uuid>a0032ec5-6cb5-40c7-9fee-b9aad7761442</uuid>
+        <type>{http://www.appian.com/ae/types/2009}Integer</type>
+        <sourceFieldName>DELIVERY_STATUS_ID</sourceFieldName>
+        <sourceFieldType>INTEGER</sourceFieldType>
+        <fieldName>deliveryStatusId</fieldName>
+        <displayName>deliveryStatusId</displayName>
+        <isRecordId>false</isRecordId>
+        <isUnique>false</isUnique>
+        <isCustomField>false</isCustomField>
+        <customFieldExpr xsi:nil="true"/>
+        <fieldCalculationType>NA</fieldCalculationType>
+        <fieldTemplateType>NA</fieldTemplateType>
+        <isIndexable>false</isIndexable>
+        <subType>NA</subType>
+        <displayNameSource>STATIC</displayNameSource>
+        <descriptionSource>STATIC</descriptionSource>
+        <isHidden>false</isHidden>
+      </field>
+      <field>
+        <uuid>08989d34-80f6-4712-98c2-02b36a3f994b</uuid>
+        <type>{http://www.appian.com/ae/types/2009}Integer</type>
+        <sourceFieldName>NOTIFICATION_TYPE_ID</sourceFieldName>
+        <sourceFieldType>INTEGER</sourceFieldType>
+        <fieldName>notificationTypeId</fieldName>
+        <displayName>notificationTypeId</displayName>
+        <isRecordId>false</isRecordId>
+        <isUnique>false</isUnique>
+        <isCustomField>false</isCustomField>
+        <customFieldExpr xsi:nil="true"/>
+        <fieldCalculationType>NA</fieldCalculationType>
+        <fieldTemplateType>NA</fieldTemplateType>
+        <isIndexable>false</isIndexable>
+        <subType>NA</subType>
+        <displayNameSource>STATIC</displayNameSource>
+        <descriptionSource>STATIC</descriptionSource>
+        <isHidden>false</isHidden>
+      </field>
+      <field>
+        <uuid>f1bc8341-7c4b-45f8-b12b-3836b2915ea1</uuid>
+        <type>{http://www.appian.com/ae/types/2009}Datetime</type>
+        <sourceFieldName>SENT_DATE</sourceFieldName>
+        <sourceFieldType>DATETIME</sourceFieldType>
+        <fieldName>sentDate</fieldName>
+        <displayName>sentDate</displayName>
+        <isRecordId>false</isRecordId>
+        <isUnique>false</isUnique>
+        <isCustomField>false</isCustomField>
+        <customFieldExpr xsi:nil="true"/>
+        <fieldCalculationType>NA</fieldCalculationType>
+        <fieldTemplateType>NA</fieldTemplateType>
+        <isIndexable>false</isIndexable>
+        <subType>NA</subType>
+        <displayNameSource>STATIC</displayNameSource>
+        <descriptionSource>STATIC</descriptionSource>
+        <isHidden>false</isHidden>
+      </field>
+      <field>
+        <uuid>68ae61e8-4256-4be3-8eaf-f2df62b6be69</uuid>
+        <type>{http://www.appian.com/ae/types/2009}Text</type>
+        <sourceFieldName>MESSAGE</sourceFieldName>
+        <sourceFieldType>VARCHAR(4000)</sourceFieldType>
+        <fieldName>message</fieldName>
+        <displayName>message</displayName>
+        <isRecordId>false</isRecordId>
+        <isUnique>false</isUnique>
+        <isCustomField>false</isCustomField>
+        <customFieldExpr xsi:nil="true"/>
+        <fieldCalculationType>NA</fieldCalculationType>
+        <fieldTemplateType>NA</fieldTemplateType>
+        <isIndexable>false</isIndexable>
+        <subType>NA</subType>
+        <displayNameSource>STATIC</displayNameSource>
+        <descriptionSource>STATIC</descriptionSource>
+        <isHidden>false</isHidden>
+      </field>
+      <field>
+        <uuid>3db1bd78-c0fa-4c36-8d16-aec1b319f2d8</uuid>
+        <type>{http://www.appian.com/ae/types/2009}User</type>
+        <sourceFieldName>CREATED_BY</sourceFieldName>
+        <sourceFieldType>VARCHAR(255)</sourceFieldType>
+        <fieldName>createdBy</fieldName>
+        <displayName>createdBy</displayName>
+        <isRecordId>false</isRecordId>
+        <isUnique>false</isUnique>
+        <isCustomField>false</isCustomField>
+        <customFieldExpr xsi:nil="true"/>
+        <fieldCalculationType>NA</fieldCalculationType>
+        <fieldTemplateType>NA</fieldTemplateType>
+        <isIndexable>false</isIndexable>
+        <subType>NA</subType>
+        <displayNameSource>STATIC</displayNameSource>
+        <descriptionSource>STATIC</descriptionSource>
+        <isHidden>false</isHidden>
+      </field>
+      <field>
+        <uuid>775e2720-ade8-4bda-921a-9d205fe13c0f</uuid>
+        <type>{http://www.appian.com/ae/types/2009}Datetime</type>
+        <sourceFieldName>CREATED_ON</sourceFieldName>
+        <sourceFieldType>DATETIME</sourceFieldType>
+        <fieldName>createdOn</fieldName>
+        <displayName>createdOn</displayName>
+        <isRecordId>false</isRecordId>
+        <isUnique>false</isUnique>
+        <isCustomField>false</isCustomField>
+        <customFieldExpr xsi:nil="true"/>
+        <fieldCalculationType>NA</fieldCalculationType>
+        <fieldTemplateType>NA</fieldTemplateType>
+        <isIndexable>false</isIndexable>
+        <subType>NA</subType>
+        <displayNameSource>STATIC</displayNameSource>
+        <descriptionSource>STATIC</descriptionSource>
+        <isHidden>false</isHidden>
+      </field>
+      <field>
+        <uuid>c5dfe832-996f-425c-93b3-e7cf7cf2f81b</uuid>
+        <type>{http://www.appian.com/ae/types/2009}User</type>
+        <sourceFieldName>MODIFIED_BY</sourceFieldName>
+        <sourceFieldType>VARCHAR(255)</sourceFieldType>
+        <fieldName>modifiedBy</fieldName>
+        <displayName>modifiedBy</displayName>
+        <isRecordId>false</isRecordId>
+        <isUnique>false</isUnique>
+        <isCustomField>false</isCustomField>
+        <customFieldExpr xsi:nil="true"/>
+        <fieldCalculationType>NA</fieldCalculationType>
+        <fieldTemplateType>NA</fieldTemplateType>
+        <isIndexable>false</isIndexable>
+        <subType>NA</subType>
+        <displayNameSource>STATIC</displayNameSource>
+        <descriptionSource>STATIC</descriptionSource>
+        <isHidden>false</isHidden>
+      </field>
+      <field>
+        <uuid>b0e9f114-6fe9-4833-af11-7275a10636aa</uuid>
+        <type>{http://www.appian.com/ae/types/2009}Datetime</type>
+        <sourceFieldName>MODIFIED_ON</sourceFieldName>
+        <sourceFieldType>DATETIME</sourceFieldType>
+        <fieldName>modifiedOn</fieldName>
+        <displayName>modifiedOn</displayName>
+        <isRecordId>false</isRecordId>
+        <isUnique>false</isUnique>
+        <isCustomField>false</isCustomField>
+        <customFieldExpr xsi:nil="true"/>
+        <fieldCalculationType>NA</fieldCalculationType>
+        <fieldTemplateType>NA</fieldTemplateType>
+        <isIndexable>false</isIndexable>
+        <subType>NA</subType>
+        <displayNameSource>STATIC</displayNameSource>
+        <descriptionSource>STATIC</descriptionSource>
+        <isHidden>false</isHidden>
+      </field>
+      <field>
+        <uuid>8593a58e-dfa2-4364-98bb-6de2e83f8b07</uuid>
+        <type>{http://www.appian.com/ae/types/2009}Boolean</type>
+        <sourceFieldName>IS_ACTIVE</sourceFieldName>
+        <sourceFieldType>BOOLEAN</sourceFieldType>
+        <fieldName>isActive</fieldName>
+        <displayName>isActive</displayName>
+        <isRecordId>false</isRecordId>
+        <isUnique>false</isUnique>
+        <isCustomField>false</isCustomField>
+        <customFieldExpr xsi:nil="true"/>
+        <fieldCalculationType>NA</fieldCalculationType>
+        <fieldTemplateType>NA</fieldTemplateType>
+        <isIndexable>false</isIndexable>
+        <subType>NA</subType>
+        <displayNameSource>STATIC</displayNameSource>
+        <descriptionSource>STATIC</descriptionSource>
+        <isHidden>false</isHidden>
+      </field>
+      <uuid>06454592-a621-4ce1-898a-d1d857be311c</uuid>
+      <refreshSchedule>
+        <frequency>DAILY</frequency>
+        <value>{"hour":3,"minute":"0","amPM":"AM","timeZone":"GMT","version":"v1"}</value>
+        <activated>false</activated>
+      </refreshSchedule>
+      <skipFailureEnabled>true</skipFailureEnabled>
+    </a:sourceConfiguration>
+    <a:enabledFeatures>1023</a:enabledFeatures>
+    <a:isVisibleInRecordTypeList>true</a:isVisibleInRecordTypeList>
+    <a:recordActionLaunchType>SAME_TAB</a:recordActionLaunchType>
+    <a:showSearchBox>true</a:showSearchBox>
+    <a:isVisibleInDataFabric>true</a:isVisibleInDataFabric>
+    <a:usesRollingSyncLimit>false</a:usesRollingSyncLimit>
+    <a:usesRecoverySync>false</a:usesRecoverySync>
+    <a:isScheduledIndexingEnabled>false</a:isScheduledIndexingEnabled>
+    <a:smartSearchAcceptableFailureRate>0.0</a:smartSearchAcceptableFailureRate>
+    <a:skipFailedSmartServicesSync>false</a:skipFailedSmartServicesSync>
+  </recordType>
+  <roleMap>
+    <role name="record_type_administrator">
+      <users/>
+      <groups>
+        <groupUuid>ae518db9-2462-4d23-adb7-9fbbd5f62a7e</groupUuid>
+      </groups>
+    </role>
+    <role name="record_type_viewer">
+      <users/>
+      <groups>
+        <groupUuid>4477fe14-fcbf-48ca-b64a-1caed41256ee</groupUuid>
+      </groups>
+    </role>
+  </roleMap>
+  <history>
+    <historyInfo versionUuid="365d9069-f8fc-46bd-8319-1c48d2901861"/>
+  </history>
+  <migrationVersion>1</migrationVersion>
+</recordTypeHaul>

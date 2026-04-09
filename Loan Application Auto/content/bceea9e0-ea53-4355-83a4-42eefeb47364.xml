@@ -1,0 +1,1128 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<contentHaul xmlns:a="http://www.appian.com/ae/types/2009">
+    <versionUuid>01fa2152-9f0a-49cd-8f9d-a576c3a6ec32</versionUuid>
+    <interface>
+        <name>LAA_CreateOrUpdateLoanApplication</name>
+        <uuid>bceea9e0-ea53-4355-83a4-42eefeb47364</uuid>
+        <description>Form interface for creating or updating LAA Loan Applications as an action</description>
+        <parentUuid>39a01ec0-f6ac-4466-9b6d-cfb25708436b</parentUuid>
+        <visibility>
+            <advertise>false</advertise>
+            <hierarchy>true</hierarchy>
+            <indexable>true</indexable>
+            <quota>false</quota>
+            <searchable>true</searchable>
+            <system>false</system>
+            <unlogged>false</unlogged>
+        </visibility>
+        <definition>a!localVariables(
+  local!recordCopy: a!refreshVariable(
+    value: ri!loanApplication,
+    refreshOnReferencedVarChange: false
+  ),
+  #"SYSTEM_SYSRULES_wizardLayout"(
+    titleBar: #"SYSTEM_SYSRULES_headerTemplateFull"(
+      title: if(
+        ri!isUpdate,
+        "Loan Application Form",
+        "Loan Application Form"
+      ),
+      secondaryText: if(
+        ri!isUpdate,
+        "Form to submit a new loan application with personal and employment details",
+        "Form to submit a new loan application with personal and employment details"
+      )
+    ),
+    isTitleBarFixed: true,
+    showButtonDivider: true,
+    backgroundColor: "#F6F7F9",
+    steps: {
+      #"SYSTEM_SYSRULES_wizardStep"(
+        label: "Details",
+        contents: {
+          #"SYSTEM_SYSRULES_cardLayout"(
+            contents: {
+              #"SYSTEM_SYSRULES_pickerFieldRecords_v2"(
+                label: "User",
+                labelPosition: "ABOVE",
+                placeholder: "Select a user",
+                maxSelections: 1,
+                recordType: #"urn:appian:record-type:v1:8ebce148-70a3-41d6-b517-20281f50cfe1",
+                required: true,
+                value: ri!loanApplication[#"urn:appian:record-field:v1:b4746a9d-830f-4305-a131-77b29f308d58/60558a94-b600-4392-9e5b-78821a4246bc"],
+                saveInto: ri!loanApplication[#"urn:appian:record-field:v1:b4746a9d-830f-4305-a131-77b29f308d58/60558a94-b600-4392-9e5b-78821a4246bc"]
+              ),
+              #"SYSTEM_SYSRULES_textField"(
+                label: "Loan Purpose",
+                labelPosition: "ABOVE",
+                required: true,
+                value: ri!loanApplication[#"urn:appian:record-field:v1:b4746a9d-830f-4305-a131-77b29f308d58/53f8aed4-84ef-4240-a0c6-a21355d8b123"],
+                saveInto: ri!loanApplication[#"urn:appian:record-field:v1:b4746a9d-830f-4305-a131-77b29f308d58/53f8aed4-84ef-4240-a0c6-a21355d8b123"],
+                marginAbove: "LESS",
+                characterLimit: 255,
+                showCharacterCount: false
+              ),
+              #"SYSTEM_SYSRULES_paragraphField"(
+                label: "Employment Details",
+                labelPosition: "ABOVE",
+                required: true,
+                value: ri!loanApplication[#"urn:appian:record-field:v1:b4746a9d-830f-4305-a131-77b29f308d58/ee88591c-7378-4f40-a76c-569bac1f7779"],
+                saveInto: ri!loanApplication[#"urn:appian:record-field:v1:b4746a9d-830f-4305-a131-77b29f308d58/ee88591c-7378-4f40-a76c-569bac1f7779"],
+                characterLimit: 4000,
+                height: "TALL",
+                marginAbove: "LESS"
+              ),
+              #"SYSTEM_SYSRULES_checkboxField_v1"(
+                labelPosition: "COLLAPSED",
+                spacing: "MORE",
+                choiceLabels: { "Kyc Verified" },
+                choiceValues: { true },
+                value: if(
+                  ri!loanApplication[#"urn:appian:record-field:v1:b4746a9d-830f-4305-a131-77b29f308d58/0d5f99ed-81f0-48d8-a286-7a8643aa86cf"],
+                  true,
+                  null
+                ),
+                saveInto: a!save(
+                  ri!loanApplication[#"urn:appian:record-field:v1:b4746a9d-830f-4305-a131-77b29f308d58/0d5f99ed-81f0-48d8-a286-7a8643aa86cf"],
+                  if(isnull(save!value), false, true)
+                ),
+                marginAbove: "STANDARD"
+              ),
+              #"SYSTEM_SYSRULES_dateTimeField"(
+                label: "Application Date",
+                labelPosition: "ABOVE",
+                required: true,
+                value: ri!loanApplication[#"urn:appian:record-field:v1:b4746a9d-830f-4305-a131-77b29f308d58/a9f69ab0-a73a-430a-b46b-3f2d78377acb"],
+                saveInto: ri!loanApplication[#"urn:appian:record-field:v1:b4746a9d-830f-4305-a131-77b29f308d58/a9f69ab0-a73a-430a-b46b-3f2d78377acb"],
+                marginAbove: "LESS"
+              ),
+              #"SYSTEM_SYSRULES_dropdownField_v1"(
+                label: "Ref Application Status",
+                labelPosition: "ABOVE",
+                placeholder: "Select a ref application status",
+                searchDisplay: "AUTO",
+                required: true,
+                marginAbove: "LESS",
+                data: #"urn:appian:record-type:v1:a5cfe86f-e7fe-4be2-9210-6359ec6601c0",
+                choiceLabels: #"urn:appian:record-field:v1:a5cfe86f-e7fe-4be2-9210-6359ec6601c0/5322c0a1-162d-469f-b38e-9c0a0e807a33",
+                choiceValues: #"urn:appian:record-field:v1:a5cfe86f-e7fe-4be2-9210-6359ec6601c0/e6c54d04-5986-482b-a1b1-5f116c92acc6",
+                value: ri!loanApplication[#"urn:appian:record-field:v1:b4746a9d-830f-4305-a131-77b29f308d58/8308be2a-4df2-4a9d-9f30-200df68d8488"],
+                saveInto: ri!loanApplication[#"urn:appian:record-field:v1:b4746a9d-830f-4305-a131-77b29f308d58/8308be2a-4df2-4a9d-9f30-200df68d8488"]
+              ),
+              #"SYSTEM_SYSRULES_integerField"(
+                label: "Credit Score",
+                labelPosition: "ABOVE",
+                required: true,
+                value: ri!loanApplication[#"urn:appian:record-field:v1:b4746a9d-830f-4305-a131-77b29f308d58/df20d1ae-fbfe-475d-91ab-2151a35b300f"],
+                saveInto: ri!loanApplication[#"urn:appian:record-field:v1:b4746a9d-830f-4305-a131-77b29f308d58/df20d1ae-fbfe-475d-91ab-2151a35b300f"],
+                marginAbove: "LESS"
+              ),
+              #"SYSTEM_SYSRULES_floatingPointField"(
+                label: "Loan Amount",
+                labelPosition: "ABOVE",
+                required: true,
+                value: ri!loanApplication[#"urn:appian:record-field:v1:b4746a9d-830f-4305-a131-77b29f308d58/a753bea3-5733-477e-9fae-f57e3df4daa9"],
+                saveInto: ri!loanApplication[#"urn:appian:record-field:v1:b4746a9d-830f-4305-a131-77b29f308d58/a753bea3-5733-477e-9fae-f57e3df4daa9"],
+                marginAbove: "LESS"
+              ),
+              #"SYSTEM_SYSRULES_pickerFieldRecords_v2"(
+                label: "Loan Officer",
+                labelPosition: "ABOVE",
+                placeholder: "Select a loan officer",
+                maxSelections: 1,
+                recordType: #"urn:appian:record-type:v1:f19da33e-bd08-446c-abaa-c22c93048164",
+                required: true,
+                value: ri!loanApplication[#"urn:appian:record-field:v1:b4746a9d-830f-4305-a131-77b29f308d58/17f3b5fb-be99-49f3-b39f-31f087dff678"],
+                saveInto: ri!loanApplication[#"urn:appian:record-field:v1:b4746a9d-830f-4305-a131-77b29f308d58/17f3b5fb-be99-49f3-b39f-31f087dff678"],
+                marginAbove: "LESS"
+              ),
+              #"SYSTEM_SYSRULES_floatingPointField"(
+                label: "Monthly Income",
+                labelPosition: "ABOVE",
+                required: true,
+                value: ri!loanApplication[#"urn:appian:record-field:v1:b4746a9d-830f-4305-a131-77b29f308d58/33ec6fa8-625b-49f8-94cf-6aac384521a7"],
+                saveInto: ri!loanApplication[#"urn:appian:record-field:v1:b4746a9d-830f-4305-a131-77b29f308d58/33ec6fa8-625b-49f8-94cf-6aac384521a7"],
+                marginAbove: "LESS"
+              ),
+              #"SYSTEM_SYSRULES_paragraphField"(
+                label: "Personal Details",
+                labelPosition: "ABOVE",
+                required: true,
+                value: ri!loanApplication[#"urn:appian:record-field:v1:b4746a9d-830f-4305-a131-77b29f308d58/158e1898-29b2-4728-8411-2d203abbda26"],
+                saveInto: ri!loanApplication[#"urn:appian:record-field:v1:b4746a9d-830f-4305-a131-77b29f308d58/158e1898-29b2-4728-8411-2d203abbda26"],
+                characterLimit: 4000,
+                height: "TALL",
+                marginAbove: "LESS"
+              ),
+              #"SYSTEM_SYSRULES_checkboxField_v1"(
+                labelPosition: "COLLAPSED",
+                spacing: "MORE",
+                choiceLabels: { "Is Active" },
+                choiceValues: { true },
+                value: if(
+                  ri!loanApplication[#"urn:appian:record-field:v1:b4746a9d-830f-4305-a131-77b29f308d58/9576dbb5-a5d5-4627-871b-bb161062f221"],
+                  true,
+                  null
+                ),
+                saveInto: a!save(
+                  ri!loanApplication[#"urn:appian:record-field:v1:b4746a9d-830f-4305-a131-77b29f308d58/9576dbb5-a5d5-4627-871b-bb161062f221"],
+                  if(isnull(save!value), false, true)
+                ),
+                marginAbove: "STANDARD"
+              )
+            },
+            shape: "SEMI_ROUNDED",
+            padding: "MORE",
+            marginBelow: "STANDARD",
+            style: "NONE"
+          )
+        }
+      ),
+      #"SYSTEM_SYSRULES_wizardStep"(
+        label: "Document",
+        contents: {
+          #"SYSTEM_SYSRULES_cardLayout"(
+            contents: {
+              #"SYSTEM_SYSRULES_columnsLayout"(
+                columns: {
+                  #"SYSTEM_SYSRULES_columnLayout"(),
+                  #"SYSTEM_SYSRULES_columnLayout"(
+                    contents: {
+                      a!localVariables(
+                        local!newFilesAddedInEdit: {},
+                        {
+                          #"SYSTEM_SYSRULES_fileUploadField_v1"(
+                            labelPosition: "COLLAPSED",
+                            maxSelections: fn!null(),
+                            dropZoneStyle: "EXPANDED",
+                            target: #"urn:appian:record-type:v1:fc1179fe-d885-407f-8c25-f8d964a843dd",
+                            saveInto: {
+                              fn!if(
+                                ri!isUpdate = fn!true(),
+                                a!save(
+                                  local!newFilesAddedInEdit,
+                                  fn!difference(
+                                    fn!tointeger(save!value),
+                                    fn!tointeger(
+                                      ri!loanApplication[#"urn:appian:record-relationship:v1:b4746a9d-830f-4305-a131-77b29f308d58/bb484873-38be-4908-a4ad-bd8f691a52c6"][#"urn:appian:record-field:v1:fc1179fe-d885-407f-8c25-f8d964a843dd/897ecf32-dc16-46e1-80dc-228095f72e8d"]
+                                    )
+                                  )
+                                ),
+                                fn!null()
+                              ),
+                              a!save(
+                                ri!loanApplication,
+                                #"urn:appian:function:v1:a:update"(
+                                  ri!loanApplication,
+                                  #"urn:appian:record-relationship:v1:b4746a9d-830f-4305-a131-77b29f308d58/bb484873-38be-4908-a4ad-bd8f691a52c6",
+                                  append(
+                                    ri!loanApplication[#"urn:appian:record-relationship:v1:b4746a9d-830f-4305-a131-77b29f308d58/bb484873-38be-4908-a4ad-bd8f691a52c6"],
+                                    #"SYSTEM_SYSRULES_forEach"(
+                                      items: difference(
+                                        tointeger(save!value),
+                                        tointeger(
+                                          ri!loanApplication[#"urn:appian:record-relationship:v1:b4746a9d-830f-4305-a131-77b29f308d58/bb484873-38be-4908-a4ad-bd8f691a52c6"][#"urn:appian:record-field:v1:fc1179fe-d885-407f-8c25-f8d964a843dd/897ecf32-dc16-46e1-80dc-228095f72e8d"]
+                                        )
+                                      ),
+                                      expression: {
+                                        #"urn:appian:record-type:v1:fc1179fe-d885-407f-8c25-f8d964a843dd"(
+                                          #"urn:appian:record-field:v1:fc1179fe-d885-407f-8c25-f8d964a843dd/897ecf32-dc16-46e1-80dc-228095f72e8d": fv!item,
+                                          #"urn:appian:record-relationship:v1:fc1179fe-d885-407f-8c25-f8d964a843dd/b3cfd837-ec2d-4d47-a1bc-54191b6995bb":
+                                          #"urn:appian:record-type:v1:SYSTEM_RECORD_TYPE_DOCUMENT"(
+                                            #"urn:appian:record-field:v1:SYSTEM_RECORD_TYPE_DOCUMENT/SYSTEM_RECORD_TYPE_DOCUMENT_FIELD_name": document(fv!item, "name"),
+                                            #"urn:appian:record-field:v1:SYSTEM_RECORD_TYPE_DOCUMENT/SYSTEM_RECORD_TYPE_DOCUMENT_FIELD_description": document(fv!item, "description")
+                                          )
+                                        )
+                                      }
+                                    )
+                                  )
+                                )
+                              )
+                            }
+                          ),
+                          #"SYSTEM_SYSRULES_forEach"(
+                            items: ri!loanApplication[#"urn:appian:record-relationship:v1:b4746a9d-830f-4305-a131-77b29f308d58/bb484873-38be-4908-a4ad-bd8f691a52c6"],
+                            expression: a!localVariables(
+                              local!expandProperties: fn!false(),
+                              #"SYSTEM_SYSRULES_cardLayout"(
+                                contents: {
+                                  #"SYSTEM_SYSRULES_fileUploadField_v1"(
+                                    label: "Document",
+                                    labelPosition: "COLLAPSED",
+                                    documentActions: {"DOWNLOAD", "PREVIEW", "EDIT_NAME", "EDIT_DESCRIPTION"},
+                                    showBorder: fn!false(),
+                                    value: fv!item[#"urn:appian:record-field:v1:fc1179fe-d885-407f-8c25-f8d964a843dd/897ecf32-dc16-46e1-80dc-228095f72e8d"],
+                                    target: #"urn:appian:record-type:v1:fc1179fe-d885-407f-8c25-f8d964a843dd",
+                                    maxSelections: 1,
+                                    required: fn!true(),
+                                    saveInto: {
+                                      a!save(
+                                        ri!deletedDocumentRecords,
+                                        fn!if(
+                                          a!isNotNullOrEmpty(fv!index),
+                                          append(ri!deletedDocumentRecords, fn!index(ri!loanApplication[#"urn:appian:record-relationship:v1:b4746a9d-830f-4305-a131-77b29f308d58/bb484873-38be-4908-a4ad-bd8f691a52c6"], fv!index)),
+                                          ri!deletedDocumentRecords
+                                        )
+                                      ),
+                                      a!save(
+                                        ri!loanApplication[#"urn:appian:record-relationship:v1:b4746a9d-830f-4305-a131-77b29f308d58/bb484873-38be-4908-a4ad-bd8f691a52c6"],
+                                        fn!remove(
+                                          ri!loanApplication[#"urn:appian:record-relationship:v1:b4746a9d-830f-4305-a131-77b29f308d58/bb484873-38be-4908-a4ad-bd8f691a52c6"],
+                                          fv!index
+                                        )
+                                      ),
+                                      a!save(local!expandProperties, fn!false())
+                                    },
+                                    marginAbove: "NONE",
+                                    marginBelow: "NONE"
+                                  ),
+                                  #"SYSTEM_SYSRULES_sectionLayout_v1"(
+                                    contents: {
+                                      #"SYSTEM_SYSRULES_richTextDisplayField"(
+                                        accessibilityText: fn!if(local!expandProperties, "Hide document details", "View and edit document details"),
+                                        labelPosition: "COLLAPSED",
+                                        value: {
+                                          #"SYSTEM_SYSRULES_richTextIcon"(
+                                            icon: fn!if(
+                                              local!expandProperties,
+                                              "angle-down-bold",
+                                              "angle-right-bold"
+                                            ),
+                                            link: #"SYSTEM_SYSRULES_dynamicLink"(
+                                              saveInto: a!save(
+                                                local!expandProperties,
+                                                fn!not(local!expandProperties)
+                                              )
+                                            ),
+                                            linkStyle: "STANDALONE",
+                                            color: "SECONDARY",
+                                            size: "SMALL"
+                                          ),
+                                          " ",
+                                          #"SYSTEM_SYSRULES_richTextItem_v1"(
+                                            text: "Details",
+                                            link: #"SYSTEM_SYSRULES_dynamicLink"(
+                                              saveInto: a!save(
+                                                local!expandProperties,
+                                                fn!not(local!expandProperties)
+                                              )
+                                            ),
+                                            linkStyle: "STANDALONE",
+                                            color: "#636363"
+                                          )
+                                        }
+                                      )
+                                    },
+                                    divider: "ABOVE",
+                                    marginAbove: "NONE",
+                                    marginBelow: "NONE"
+                                  ),
+                                  #"SYSTEM_SYSRULES_sectionLayout_v1"(
+                                    contents: {
+                                      #"SYSTEM_SYSRULES_dateTimeField"(
+                                        value: fv!item[#"urn:appian:record-field:v1:fc1179fe-d885-407f-8c25-f8d964a843dd/ab329ad0-0f71-4a56-8be6-fa07705c2fc1"],
+                                        saveInto: fv!item[#"urn:appian:record-field:v1:fc1179fe-d885-407f-8c25-f8d964a843dd/ab329ad0-0f71-4a56-8be6-fa07705c2fc1"]
+                                      ),
+                                      #"SYSTEM_SYSRULES_pickerFieldRecords_v2"(
+                                        labelPosition: "COLLAPSED",
+                                        placeholder: "Select a ref document type",
+                                        maxSelections: 1,
+                                        recordType: #"urn:appian:record-type:v1:9a0a7d4b-7974-4ccc-a34a-c50a53cb9f37",
+                                        value: fv!item[#"urn:appian:record-field:v1:fc1179fe-d885-407f-8c25-f8d964a843dd/73828791-7bdd-4fd4-9b87-d7d2767b39b9"],
+                                        saveInto: fv!item[#"urn:appian:record-field:v1:fc1179fe-d885-407f-8c25-f8d964a843dd/73828791-7bdd-4fd4-9b87-d7d2767b39b9"]
+                                      ),
+                                      #"SYSTEM_SYSRULES_pickerFieldRecords_v2"(
+                                        labelPosition: "COLLAPSED",
+                                        placeholder: "Select a ref verification status",
+                                        maxSelections: 1,
+                                        recordType: #"urn:appian:record-type:v1:34ad1443-8c27-4793-9a5e-dad9c8aedb4d",
+                                        value: fv!item[#"urn:appian:record-field:v1:fc1179fe-d885-407f-8c25-f8d964a843dd/9cca1092-6b66-4e0a-9040-eb15cbc22bab"],
+                                        saveInto: fv!item[#"urn:appian:record-field:v1:fc1179fe-d885-407f-8c25-f8d964a843dd/9cca1092-6b66-4e0a-9040-eb15cbc22bab"]
+                                      ),
+                                      #"SYSTEM_SYSRULES_checkboxField_v1"(
+                                        labelPosition: "COLLAPSED",
+                                        choiceLabels: { "" },
+                                        choiceValues: { true },
+                                        align: "CENTER",
+                                        accessibilityText: "isActive Row" &amp; char(32) &amp; fv!index + 1,
+                                        value: if(fv!item[#"urn:appian:record-field:v1:fc1179fe-d885-407f-8c25-f8d964a843dd/13386997-25ef-4243-a347-e33d62c0475d"], true, null),
+                                        saveInto: a!save(
+                                          fv!item[#"urn:appian:record-field:v1:fc1179fe-d885-407f-8c25-f8d964a843dd/13386997-25ef-4243-a347-e33d62c0475d"],
+                                          if(isnull(save!value), false, true)
+                                        )
+                                      ),
+                                    },
+                                    showWhen: local!expandProperties = fn!true(),
+                                    marginAbove: "LESS",
+                                    marginBelow: "NONE"
+                                  )
+                                },
+                                height: "AUTO",
+                                style: "NONE",
+                                shape: "SEMI_ROUNDED",
+                                padding: "STANDARD",
+                                marginBelow: "STANDARD",
+                                marginAbove: "STANDARD",
+                                showBorder: fn!true(),
+                                showShadow: fn!false()
+                              )
+                            )
+                          )
+                        }
+                      )
+                    },
+                    width: "MEDIUM_PLUS"
+                  ),
+                  #"SYSTEM_SYSRULES_columnLayout"(),
+                },
+              )
+            },
+            shape: "SEMI_ROUNDED",
+            padding: "MORE",
+            marginBelow: "STANDARD",
+            style: "NONE"
+          )
+        }
+      ),
+      #"SYSTEM_SYSRULES_wizardStep"(
+        label: "Application Status History",
+        contents: {
+          #"SYSTEM_SYSRULES_cardLayout"(
+            contents: {
+              #"SYSTEM_SYSRULES_gridLayout"(
+                label: "Application Status History",
+                labelPosition: "COLLAPSED",
+                instructions: "Enter laa application status histories for the loan application",
+                height: "AUTO",
+                borderStyle: "LIGHT",
+                shadeAlternateRows: false,
+                rowHeader: 1,
+                headerCells: {
+                  #"SYSTEM_SYSRULES_gridLayoutHeaderCell"(label: "comments"),
+                  #"SYSTEM_SYSRULES_gridLayoutHeaderCell"(label: "statusDate"),
+                  #"SYSTEM_SYSRULES_gridLayoutHeaderCell"(label: "Ref Application Status"),
+                  #"SYSTEM_SYSRULES_gridLayoutHeaderCell"(label: "Updated By User"),
+                  #"SYSTEM_SYSRULES_gridLayoutHeaderCell"(label: "isActive", align: "CENTER"),
+                  #"SYSTEM_SYSRULES_gridLayoutHeaderCell"()
+                },
+                columnConfigs: {
+                  #"SYSTEM_SYSRULES_gridLayoutColumnConfig"(width: "NARROW_PLUS"),
+                  #"SYSTEM_SYSRULES_gridLayoutColumnConfig"(width: "MEDIUM"),
+                  #"SYSTEM_SYSRULES_gridLayoutColumnConfig"(width: "NARROW_PLUS"),
+                  #"SYSTEM_SYSRULES_gridLayoutColumnConfig"(width: "NARROW_PLUS"),
+                  #"SYSTEM_SYSRULES_gridLayoutColumnConfig"(width: "NARROW"),
+                  #"SYSTEM_SYSRULES_gridLayoutColumnConfig"(width: "ICON")
+                },
+                rows: #"SYSTEM_SYSRULES_forEach"(
+                  items: ri!loanApplication[#"urn:appian:record-relationship:v1:b4746a9d-830f-4305-a131-77b29f308d58/485a1ee2-4382-4abc-8f5a-ee5efb093f04"],
+                  expression: #"SYSTEM_SYSRULES_gridRowLayout"(
+                    id: fv!index,
+                    contents: {
+                      #"SYSTEM_SYSRULES_paragraphField"(
+                        value: fv!item[#"urn:appian:record-field:v1:6d21e3ff-a7b1-4499-91aa-d0c096c650b8/1cd31bc2-4793-4816-a6b9-9861b063aaed"],
+                        saveInto: fv!item[#"urn:appian:record-field:v1:6d21e3ff-a7b1-4499-91aa-d0c096c650b8/1cd31bc2-4793-4816-a6b9-9861b063aaed"],
+                        height: "SHORT",
+                        characterLimit: 4000,
+                        showCharacterCount: false
+                      ),
+                      #"SYSTEM_SYSRULES_dateTimeField"(
+                        value: fv!item[#"urn:appian:record-field:v1:6d21e3ff-a7b1-4499-91aa-d0c096c650b8/4722181d-1b51-4536-b552-23be7cb2a353"],
+                        saveInto: fv!item[#"urn:appian:record-field:v1:6d21e3ff-a7b1-4499-91aa-d0c096c650b8/4722181d-1b51-4536-b552-23be7cb2a353"]
+                      ),
+                      #"SYSTEM_SYSRULES_dropdownField_v1"(
+                        label: "Ref Application Status",
+                        labelPosition: "ABOVE",
+                        data: #"urn:appian:record-type:v1:a5cfe86f-e7fe-4be2-9210-6359ec6601c0",
+                        choiceLabels: #"urn:appian:record-field:v1:a5cfe86f-e7fe-4be2-9210-6359ec6601c0/5322c0a1-162d-469f-b38e-9c0a0e807a33",
+                        choiceValues: #"urn:appian:record-field:v1:a5cfe86f-e7fe-4be2-9210-6359ec6601c0/e6c54d04-5986-482b-a1b1-5f116c92acc6",
+                        placeholder: "Select a ref application status",
+                        value: fv!item[#"urn:appian:record-field:v1:6d21e3ff-a7b1-4499-91aa-d0c096c650b8/468e86b3-43cc-43a2-a391-d6f22fd62452"],
+                        saveInto: fv!item[#"urn:appian:record-field:v1:6d21e3ff-a7b1-4499-91aa-d0c096c650b8/468e86b3-43cc-43a2-a391-d6f22fd62452"]
+                      ),
+                      #"SYSTEM_SYSRULES_pickerFieldUsers"(
+                        maxSelections: 1,
+                        value: fv!item[#"urn:appian:record-field:v1:6d21e3ff-a7b1-4499-91aa-d0c096c650b8/9adc3ce2-dbaa-4d2e-98c0-9375830329f5"],
+                        saveInto: fv!item[#"urn:appian:record-field:v1:6d21e3ff-a7b1-4499-91aa-d0c096c650b8/9adc3ce2-dbaa-4d2e-98c0-9375830329f5"]
+                      ),
+                      #"SYSTEM_SYSRULES_checkboxField_v1"(
+                        labelPosition: "COLLAPSED",
+                        choiceLabels: { "" },
+                        choiceValues: { true },
+                        align: "CENTER",
+                        accessibilityText: "isActive Row" &amp; char(32) &amp; fv!index + 1,
+                        value: if(fv!item[#"urn:appian:record-field:v1:6d21e3ff-a7b1-4499-91aa-d0c096c650b8/f67016b9-4e90-4a57-a940-8db5cee758f9"], true, null),
+                        saveInto: a!save(
+                          fv!item[#"urn:appian:record-field:v1:6d21e3ff-a7b1-4499-91aa-d0c096c650b8/f67016b9-4e90-4a57-a940-8db5cee758f9"],
+                          if(isnull(save!value), false, true)
+                        )
+                      ),
+                      #"SYSTEM_SYSRULES_imageField_v1"(
+                        size: "ICON",
+                        images: #"SYSTEM_SYSRULES_documentImage"(
+                          document: #"SYSTEM_SYSRULES_iconIndicator"(icon: "REMOVE"),
+                          altText: "Remove Row" &amp; char(32) &amp; fv!index + 1,
+                          link: #"SYSTEM_SYSRULES_dynamicLink"(
+                            value: fv!index,
+                            saveInto: {
+                              a!save(
+                                ri!deletedApplicationStatusHistoryRecords,
+                                if(
+                                  a!isNotNullOrEmpty(ri!loanApplication[#"urn:appian:record-relationship:v1:b4746a9d-830f-4305-a131-77b29f308d58/485a1ee2-4382-4abc-8f5a-ee5efb093f04"][save!value][#"urn:appian:record-field:v1:6d21e3ff-a7b1-4499-91aa-d0c096c650b8/1a899028-7c26-4c05-b5fa-8453d68380ab"]),
+                                  append(ri!deletedApplicationStatusHistoryRecords, ri!loanApplication[#"urn:appian:record-relationship:v1:b4746a9d-830f-4305-a131-77b29f308d58/485a1ee2-4382-4abc-8f5a-ee5efb093f04"][save!value]),
+                                  ri!deletedApplicationStatusHistoryRecords
+                                )
+                              ),
+                              a!save(
+                                ri!loanApplication[#"urn:appian:record-relationship:v1:b4746a9d-830f-4305-a131-77b29f308d58/485a1ee2-4382-4abc-8f5a-ee5efb093f04"],
+                                remove(
+                                  ri!loanApplication[#"urn:appian:record-relationship:v1:b4746a9d-830f-4305-a131-77b29f308d58/485a1ee2-4382-4abc-8f5a-ee5efb093f04"],
+                                  save!value
+                                )
+                              )
+                            }
+                          )
+                        )
+                      )
+                    }
+                  )
+                ),
+                addRowLink: #"SYSTEM_SYSRULES_dynamicLink"(
+                  label: "Add Row",
+                  value: #"urn:appian:record-type:v1:6d21e3ff-a7b1-4499-91aa-d0c096c650b8"(),
+                  saveInto: a!save(
+                    ri!loanApplication[#"urn:appian:record-relationship:v1:b4746a9d-830f-4305-a131-77b29f308d58/485a1ee2-4382-4abc-8f5a-ee5efb093f04"],
+                    append(
+                      ri!loanApplication[#"urn:appian:record-relationship:v1:b4746a9d-830f-4305-a131-77b29f308d58/485a1ee2-4382-4abc-8f5a-ee5efb093f04"],
+                      save!value
+                    )
+                  )
+                )
+              )
+            },
+            shape: "SEMI_ROUNDED",
+            padding: "MORE",
+            marginBelow: "STANDARD",
+            style: "NONE"
+          )
+        }
+      ),
+      #"SYSTEM_SYSRULES_wizardStep"(
+        label: "Application Assignment",
+        contents: {
+          #"SYSTEM_SYSRULES_cardLayout"(
+            contents: {
+              #"SYSTEM_SYSRULES_gridLayout"(
+                label: "Application Assignment",
+                labelPosition: "COLLAPSED",
+                instructions: "Enter laa application assignments for the loan application",
+                height: "AUTO",
+                borderStyle: "LIGHT",
+                shadeAlternateRows: false,
+                rowHeader: 1,
+                headerCells: {
+                  #"SYSTEM_SYSRULES_gridLayoutHeaderCell"(label: "Loan Officer"),
+                  #"SYSTEM_SYSRULES_gridLayoutHeaderCell"(label: "Assigned By User"),
+                  #"SYSTEM_SYSRULES_gridLayoutHeaderCell"(label: "Ref Assignment Status"),
+                  #"SYSTEM_SYSRULES_gridLayoutHeaderCell"(label: "assignedDate"),
+                  #"SYSTEM_SYSRULES_gridLayoutHeaderCell"(label: "isActive", align: "CENTER"),
+                  #"SYSTEM_SYSRULES_gridLayoutHeaderCell"()
+                },
+                columnConfigs: {
+                  #"SYSTEM_SYSRULES_gridLayoutColumnConfig"(width: "NARROW_PLUS"),
+                  #"SYSTEM_SYSRULES_gridLayoutColumnConfig"(width: "NARROW_PLUS"),
+                  #"SYSTEM_SYSRULES_gridLayoutColumnConfig"(width: "NARROW_PLUS"),
+                  #"SYSTEM_SYSRULES_gridLayoutColumnConfig"(width: "MEDIUM"),
+                  #"SYSTEM_SYSRULES_gridLayoutColumnConfig"(width: "NARROW"),
+                  #"SYSTEM_SYSRULES_gridLayoutColumnConfig"(width: "ICON")
+                },
+                rows: #"SYSTEM_SYSRULES_forEach"(
+                  items: ri!loanApplication[#"urn:appian:record-relationship:v1:b4746a9d-830f-4305-a131-77b29f308d58/ee5f1269-7815-4fd5-8015-cb630a4e36a2"],
+                  expression: #"SYSTEM_SYSRULES_gridRowLayout"(
+                    id: fv!index,
+                    contents: {
+                      #"SYSTEM_SYSRULES_pickerFieldRecords_v2"(
+                        labelPosition: "COLLAPSED",
+                        placeholder: "Select a loan officer",
+                        maxSelections: 1,
+                        recordType: #"urn:appian:record-type:v1:f19da33e-bd08-446c-abaa-c22c93048164",
+                        value: fv!item[#"urn:appian:record-field:v1:91e36de5-8f2f-4f7b-853a-bc87ab2df2eb/cdfd033c-5242-4716-b314-6ac5bf334826"],
+                        saveInto: fv!item[#"urn:appian:record-field:v1:91e36de5-8f2f-4f7b-853a-bc87ab2df2eb/cdfd033c-5242-4716-b314-6ac5bf334826"]
+                      ),
+                      #"SYSTEM_SYSRULES_pickerFieldUsers"(
+                        maxSelections: 1,
+                        value: fv!item[#"urn:appian:record-field:v1:91e36de5-8f2f-4f7b-853a-bc87ab2df2eb/23b792c7-9902-4007-94c6-7d64a2c1a890"],
+                        saveInto: fv!item[#"urn:appian:record-field:v1:91e36de5-8f2f-4f7b-853a-bc87ab2df2eb/23b792c7-9902-4007-94c6-7d64a2c1a890"]
+                      ),
+                      #"SYSTEM_SYSRULES_pickerFieldRecords_v2"(
+                        labelPosition: "COLLAPSED",
+                        placeholder: "Select a ref assignment status",
+                        maxSelections: 1,
+                        recordType: #"urn:appian:record-type:v1:2d9a68ec-089c-46f5-9eee-974b1d8055af",
+                        value: fv!item[#"urn:appian:record-field:v1:91e36de5-8f2f-4f7b-853a-bc87ab2df2eb/52488dac-82a7-4118-8fc1-c229a7adcbcb"],
+                        saveInto: fv!item[#"urn:appian:record-field:v1:91e36de5-8f2f-4f7b-853a-bc87ab2df2eb/52488dac-82a7-4118-8fc1-c229a7adcbcb"]
+                      ),
+                      #"SYSTEM_SYSRULES_dateTimeField"(
+                        value: fv!item[#"urn:appian:record-field:v1:91e36de5-8f2f-4f7b-853a-bc87ab2df2eb/60a4e4b4-e2be-4a83-996c-ae8450e86cb2"],
+                        saveInto: fv!item[#"urn:appian:record-field:v1:91e36de5-8f2f-4f7b-853a-bc87ab2df2eb/60a4e4b4-e2be-4a83-996c-ae8450e86cb2"]
+                      ),
+                      #"SYSTEM_SYSRULES_checkboxField_v1"(
+                        labelPosition: "COLLAPSED",
+                        choiceLabels: { "" },
+                        choiceValues: { true },
+                        align: "CENTER",
+                        accessibilityText: "isActive Row" &amp; char(32) &amp; fv!index + 1,
+                        value: if(fv!item[#"urn:appian:record-field:v1:91e36de5-8f2f-4f7b-853a-bc87ab2df2eb/36c7fcc3-cf36-4e44-9764-679e8fde279b"], true, null),
+                        saveInto: a!save(
+                          fv!item[#"urn:appian:record-field:v1:91e36de5-8f2f-4f7b-853a-bc87ab2df2eb/36c7fcc3-cf36-4e44-9764-679e8fde279b"],
+                          if(isnull(save!value), false, true)
+                        )
+                      ),
+                      #"SYSTEM_SYSRULES_imageField_v1"(
+                        size: "ICON",
+                        images: #"SYSTEM_SYSRULES_documentImage"(
+                          document: #"SYSTEM_SYSRULES_iconIndicator"(icon: "REMOVE"),
+                          altText: "Remove Row" &amp; char(32) &amp; fv!index + 1,
+                          link: #"SYSTEM_SYSRULES_dynamicLink"(
+                            value: fv!index,
+                            saveInto: {
+                              a!save(
+                                ri!deletedApplicationAssignmentRecords,
+                                if(
+                                  a!isNotNullOrEmpty(ri!loanApplication[#"urn:appian:record-relationship:v1:b4746a9d-830f-4305-a131-77b29f308d58/ee5f1269-7815-4fd5-8015-cb630a4e36a2"][save!value][#"urn:appian:record-field:v1:91e36de5-8f2f-4f7b-853a-bc87ab2df2eb/989483a4-b22b-4236-9998-d93d76e7ba6f"]),
+                                  append(ri!deletedApplicationAssignmentRecords, ri!loanApplication[#"urn:appian:record-relationship:v1:b4746a9d-830f-4305-a131-77b29f308d58/ee5f1269-7815-4fd5-8015-cb630a4e36a2"][save!value]),
+                                  ri!deletedApplicationAssignmentRecords
+                                )
+                              ),
+                              a!save(
+                                ri!loanApplication[#"urn:appian:record-relationship:v1:b4746a9d-830f-4305-a131-77b29f308d58/ee5f1269-7815-4fd5-8015-cb630a4e36a2"],
+                                remove(
+                                  ri!loanApplication[#"urn:appian:record-relationship:v1:b4746a9d-830f-4305-a131-77b29f308d58/ee5f1269-7815-4fd5-8015-cb630a4e36a2"],
+                                  save!value
+                                )
+                              )
+                            }
+                          )
+                        )
+                      )
+                    }
+                  )
+                ),
+                addRowLink: #"SYSTEM_SYSRULES_dynamicLink"(
+                  label: "Add Row",
+                  value: #"urn:appian:record-type:v1:91e36de5-8f2f-4f7b-853a-bc87ab2df2eb"(),
+                  saveInto: a!save(
+                    ri!loanApplication[#"urn:appian:record-relationship:v1:b4746a9d-830f-4305-a131-77b29f308d58/ee5f1269-7815-4fd5-8015-cb630a4e36a2"],
+                    append(
+                      ri!loanApplication[#"urn:appian:record-relationship:v1:b4746a9d-830f-4305-a131-77b29f308d58/ee5f1269-7815-4fd5-8015-cb630a4e36a2"],
+                      save!value
+                    )
+                  )
+                )
+              )
+            },
+            shape: "SEMI_ROUNDED",
+            padding: "MORE",
+            marginBelow: "STANDARD",
+            style: "NONE"
+          )
+        }
+      ),
+      #"SYSTEM_SYSRULES_wizardStep"(
+        label: "Notification",
+        contents: {
+          #"SYSTEM_SYSRULES_cardLayout"(
+            contents: {
+              #"SYSTEM_SYSRULES_gridLayout"(
+                label: "Notification",
+                labelPosition: "COLLAPSED",
+                instructions: "Enter laa notifications for the loan application",
+                height: "AUTO",
+                borderStyle: "LIGHT",
+                shadeAlternateRows: false,
+                rowHeader: 1,
+                headerCells: {
+                  #"SYSTEM_SYSRULES_gridLayoutHeaderCell"(label: "sentDate"),
+                  #"SYSTEM_SYSRULES_gridLayoutHeaderCell"(label: "User"),
+                  #"SYSTEM_SYSRULES_gridLayoutHeaderCell"(label: "Ref Notification Type"),
+                  #"SYSTEM_SYSRULES_gridLayoutHeaderCell"(label: "Ref Delivery Status"),
+                  #"SYSTEM_SYSRULES_gridLayoutHeaderCell"(label: "message"),
+                  #"SYSTEM_SYSRULES_gridLayoutHeaderCell"(label: "isActive", align: "CENTER"),
+                  #"SYSTEM_SYSRULES_gridLayoutHeaderCell"()
+                },
+                columnConfigs: {
+                  #"SYSTEM_SYSRULES_gridLayoutColumnConfig"(width: "MEDIUM"),
+                  #"SYSTEM_SYSRULES_gridLayoutColumnConfig"(width: "NARROW_PLUS"),
+                  #"SYSTEM_SYSRULES_gridLayoutColumnConfig"(width: "NARROW_PLUS"),
+                  #"SYSTEM_SYSRULES_gridLayoutColumnConfig"(width: "NARROW_PLUS"),
+                  #"SYSTEM_SYSRULES_gridLayoutColumnConfig"(width: "NARROW_PLUS"),
+                  #"SYSTEM_SYSRULES_gridLayoutColumnConfig"(width: "NARROW"),
+                  #"SYSTEM_SYSRULES_gridLayoutColumnConfig"(width: "ICON")
+                },
+                rows: #"SYSTEM_SYSRULES_forEach"(
+                  items: ri!loanApplication[#"urn:appian:record-relationship:v1:b4746a9d-830f-4305-a131-77b29f308d58/151ea738-ed3e-4df5-b242-41d09a317f03"],
+                  expression: #"SYSTEM_SYSRULES_gridRowLayout"(
+                    id: fv!index,
+                    contents: {
+                      #"SYSTEM_SYSRULES_dateTimeField"(
+                        value: fv!item[#"urn:appian:record-field:v1:15e560b7-b0b5-41aa-b729-80be1490e8dd/f1bc8341-7c4b-45f8-b12b-3836b2915ea1"],
+                        saveInto: fv!item[#"urn:appian:record-field:v1:15e560b7-b0b5-41aa-b729-80be1490e8dd/f1bc8341-7c4b-45f8-b12b-3836b2915ea1"]
+                      ),
+                      #"SYSTEM_SYSRULES_pickerFieldRecords_v2"(
+                        labelPosition: "COLLAPSED",
+                        placeholder: "Select a user",
+                        maxSelections: 1,
+                        recordType: #"urn:appian:record-type:v1:8ebce148-70a3-41d6-b517-20281f50cfe1",
+                        value: fv!item[#"urn:appian:record-field:v1:15e560b7-b0b5-41aa-b729-80be1490e8dd/d62a0014-b425-470a-ad99-555d78e239eb"],
+                        saveInto: fv!item[#"urn:appian:record-field:v1:15e560b7-b0b5-41aa-b729-80be1490e8dd/d62a0014-b425-470a-ad99-555d78e239eb"]
+                      ),
+                      #"SYSTEM_SYSRULES_pickerFieldRecords_v2"(
+                        labelPosition: "COLLAPSED",
+                        placeholder: "Select a ref notification type",
+                        maxSelections: 1,
+                        recordType: #"urn:appian:record-type:v1:1dc87ea2-ca2f-4518-bb4d-3c1c1cd9700e",
+                        value: fv!item[#"urn:appian:record-field:v1:15e560b7-b0b5-41aa-b729-80be1490e8dd/08989d34-80f6-4712-98c2-02b36a3f994b"],
+                        saveInto: fv!item[#"urn:appian:record-field:v1:15e560b7-b0b5-41aa-b729-80be1490e8dd/08989d34-80f6-4712-98c2-02b36a3f994b"]
+                      ),
+                      #"SYSTEM_SYSRULES_pickerFieldRecords_v2"(
+                        labelPosition: "COLLAPSED",
+                        placeholder: "Select a ref delivery status",
+                        maxSelections: 1,
+                        recordType: #"urn:appian:record-type:v1:66a6c05a-2a0b-4b5b-8711-be5673dbe24f",
+                        value: fv!item[#"urn:appian:record-field:v1:15e560b7-b0b5-41aa-b729-80be1490e8dd/a0032ec5-6cb5-40c7-9fee-b9aad7761442"],
+                        saveInto: fv!item[#"urn:appian:record-field:v1:15e560b7-b0b5-41aa-b729-80be1490e8dd/a0032ec5-6cb5-40c7-9fee-b9aad7761442"]
+                      ),
+                      #"SYSTEM_SYSRULES_paragraphField"(
+                        value: fv!item[#"urn:appian:record-field:v1:15e560b7-b0b5-41aa-b729-80be1490e8dd/68ae61e8-4256-4be3-8eaf-f2df62b6be69"],
+                        saveInto: fv!item[#"urn:appian:record-field:v1:15e560b7-b0b5-41aa-b729-80be1490e8dd/68ae61e8-4256-4be3-8eaf-f2df62b6be69"],
+                        height: "SHORT",
+                        characterLimit: 4000,
+                        showCharacterCount: false
+                      ),
+                      #"SYSTEM_SYSRULES_checkboxField_v1"(
+                        labelPosition: "COLLAPSED",
+                        choiceLabels: { "" },
+                        choiceValues: { true },
+                        align: "CENTER",
+                        accessibilityText: "isActive Row" &amp; char(32) &amp; fv!index + 1,
+                        value: if(fv!item[#"urn:appian:record-field:v1:15e560b7-b0b5-41aa-b729-80be1490e8dd/8593a58e-dfa2-4364-98bb-6de2e83f8b07"], true, null),
+                        saveInto: a!save(
+                          fv!item[#"urn:appian:record-field:v1:15e560b7-b0b5-41aa-b729-80be1490e8dd/8593a58e-dfa2-4364-98bb-6de2e83f8b07"],
+                          if(isnull(save!value), false, true)
+                        )
+                      ),
+                      #"SYSTEM_SYSRULES_imageField_v1"(
+                        size: "ICON",
+                        images: #"SYSTEM_SYSRULES_documentImage"(
+                          document: #"SYSTEM_SYSRULES_iconIndicator"(icon: "REMOVE"),
+                          altText: "Remove Row" &amp; char(32) &amp; fv!index + 1,
+                          link: #"SYSTEM_SYSRULES_dynamicLink"(
+                            value: fv!index,
+                            saveInto: {
+                              a!save(
+                                ri!deletedNotificationRecords,
+                                if(
+                                  a!isNotNullOrEmpty(ri!loanApplication[#"urn:appian:record-relationship:v1:b4746a9d-830f-4305-a131-77b29f308d58/151ea738-ed3e-4df5-b242-41d09a317f03"][save!value][#"urn:appian:record-field:v1:15e560b7-b0b5-41aa-b729-80be1490e8dd/afcfdfdf-6029-47bb-82fa-c1520810583e"]),
+                                  append(ri!deletedNotificationRecords, ri!loanApplication[#"urn:appian:record-relationship:v1:b4746a9d-830f-4305-a131-77b29f308d58/151ea738-ed3e-4df5-b242-41d09a317f03"][save!value]),
+                                  ri!deletedNotificationRecords
+                                )
+                              ),
+                              a!save(
+                                ri!loanApplication[#"urn:appian:record-relationship:v1:b4746a9d-830f-4305-a131-77b29f308d58/151ea738-ed3e-4df5-b242-41d09a317f03"],
+                                remove(
+                                  ri!loanApplication[#"urn:appian:record-relationship:v1:b4746a9d-830f-4305-a131-77b29f308d58/151ea738-ed3e-4df5-b242-41d09a317f03"],
+                                  save!value
+                                )
+                              )
+                            }
+                          )
+                        )
+                      )
+                    }
+                  )
+                ),
+                addRowLink: #"SYSTEM_SYSRULES_dynamicLink"(
+                  label: "Add Row",
+                  value: #"urn:appian:record-type:v1:15e560b7-b0b5-41aa-b729-80be1490e8dd"(),
+                  saveInto: a!save(
+                    ri!loanApplication[#"urn:appian:record-relationship:v1:b4746a9d-830f-4305-a131-77b29f308d58/151ea738-ed3e-4df5-b242-41d09a317f03"],
+                    append(
+                      ri!loanApplication[#"urn:appian:record-relationship:v1:b4746a9d-830f-4305-a131-77b29f308d58/151ea738-ed3e-4df5-b242-41d09a317f03"],
+                      save!value
+                    )
+                  )
+                )
+              )
+            },
+            shape: "SEMI_ROUNDED",
+            padding: "MORE",
+            marginBelow: "STANDARD",
+            style: "NONE"
+          )
+        }
+      )
+    },
+    primaryButtons: #"SYSTEM_SYSRULES_buttonWidget_v1"(
+      label: if(
+        ri!isUpdate,
+        "Save",
+        "Create"
+      ),
+      submit: true,
+      validate: true,
+      saveInto: {
+        if(
+          ri!isUpdate,
+          {
+            a!save(
+              target: ri!loanApplication[#"urn:appian:record-field:v1:b4746a9d-830f-4305-a131-77b29f308d58/c3711700-7d57-496f-86fd-8b0de3a43872"],
+              value: loggedInUser()
+            ),
+            a!save(
+              target: ri!loanApplication[#"urn:appian:record-field:v1:b4746a9d-830f-4305-a131-77b29f308d58/7dc27215-92d0-4d69-b387-315b3868f3e7"],
+              value: now()
+            )
+          },
+          {
+            a!save(
+              target: ri!loanApplication[#"urn:appian:record-field:v1:b4746a9d-830f-4305-a131-77b29f308d58/ad5f2523-52da-4a78-99aa-50821c0f26ad"],
+              value: loggedInUser()
+            ),
+            a!save(
+              target: ri!loanApplication[#"urn:appian:record-field:v1:b4746a9d-830f-4305-a131-77b29f308d58/97470cd6-541c-4608-af83-91abd9dcbd50"],
+              value: now()
+            )
+          }
+        ),
+        if(
+          or(
+            a!isNullOrEmpty(ri!loanApplication[#"urn:appian:record-relationship:v1:b4746a9d-830f-4305-a131-77b29f308d58/bb484873-38be-4908-a4ad-bd8f691a52c6"]),
+            /* Checking that the only modifications to rows were deletes */
+            and(
+              if(
+                a!isNotNullOrEmpty(ri!deletedDocumentRecords),
+                remove(
+                  index(local!recordCopy, #"urn:appian:record-relationship:v1:b4746a9d-830f-4305-a131-77b29f308d58/bb484873-38be-4908-a4ad-bd8f691a52c6", {}),
+                  wherecontains(
+                    ri!deletedDocumentRecords[#"urn:appian:record-field:v1:fc1179fe-d885-407f-8c25-f8d964a843dd/3afbe337-8d0e-4393-b075-17e9a431b19b"],
+                    index(local!recordCopy, #"urn:appian:record-field:v1:b4746a9d-830f-4305-a131-77b29f308d58/bb484873-38be-4908-a4ad-bd8f691a52c6/3afbe337-8d0e-4393-b075-17e9a431b19b", {})
+                  )
+                ),
+                index(local!recordCopy, #"urn:appian:record-relationship:v1:b4746a9d-830f-4305-a131-77b29f308d58/bb484873-38be-4908-a4ad-bd8f691a52c6", {})
+              ) = ri!loanApplication[#"urn:appian:record-relationship:v1:b4746a9d-830f-4305-a131-77b29f308d58/bb484873-38be-4908-a4ad-bd8f691a52c6"]
+            )
+          ),
+          {},
+          #"SYSTEM_SYSRULES_forEach"(
+            items: ri!loanApplication[#"urn:appian:record-relationship:v1:b4746a9d-830f-4305-a131-77b29f308d58/bb484873-38be-4908-a4ad-bd8f691a52c6"],
+            expression: if(
+              a!isNullOrEmpty(
+                fv!item[#"urn:appian:record-field:v1:fc1179fe-d885-407f-8c25-f8d964a843dd/3afbe337-8d0e-4393-b075-17e9a431b19b"]
+              ),
+              {
+                a!save(
+                  target: fv!item[#"urn:appian:record-field:v1:fc1179fe-d885-407f-8c25-f8d964a843dd/c92cb1b8-835b-4245-94cc-ec2cd5373967"],
+                  value: loggedInUser()
+                ),
+                a!save(
+                  target: fv!item[#"urn:appian:record-field:v1:fc1179fe-d885-407f-8c25-f8d964a843dd/464e73a3-5d7a-46f8-adc4-00a6743c062d"],
+                  value: now()
+                )
+              },
+              if(
+                not(
+                  index(
+                    local!recordCopy[#"urn:appian:record-relationship:v1:b4746a9d-830f-4305-a131-77b29f308d58/bb484873-38be-4908-a4ad-bd8f691a52c6"],
+                    wherecontains(fv!item[#"urn:appian:record-field:v1:fc1179fe-d885-407f-8c25-f8d964a843dd/3afbe337-8d0e-4393-b075-17e9a431b19b"], local!recordCopy[#"urn:appian:record-field:v1:b4746a9d-830f-4305-a131-77b29f308d58/bb484873-38be-4908-a4ad-bd8f691a52c6/3afbe337-8d0e-4393-b075-17e9a431b19b"])[1],
+                    null
+                  ) = fv!item
+                ),
+                {
+                  a!save(
+                    target: fv!item[#"urn:appian:record-field:v1:fc1179fe-d885-407f-8c25-f8d964a843dd/0cc9929c-5e62-47be-aa2a-ee086f28ef63"],
+                    value: loggedInUser()
+                  ),
+                  a!save(
+                    target: fv!item[#"urn:appian:record-field:v1:fc1179fe-d885-407f-8c25-f8d964a843dd/0641f37b-1137-42dc-900f-6eb5ca395725"],
+                    value: now()
+                  )
+                },
+                {}
+              )
+            )
+          )
+        ),
+        if(
+          or(
+            a!isNullOrEmpty(ri!loanApplication[#"urn:appian:record-relationship:v1:b4746a9d-830f-4305-a131-77b29f308d58/485a1ee2-4382-4abc-8f5a-ee5efb093f04"]),
+            /* Checking that the only modifications to rows were deletes */
+            and(
+              if(
+                a!isNotNullOrEmpty(ri!deletedApplicationStatusHistoryRecords),
+                remove(
+                  index(local!recordCopy, #"urn:appian:record-relationship:v1:b4746a9d-830f-4305-a131-77b29f308d58/485a1ee2-4382-4abc-8f5a-ee5efb093f04", {}),
+                  wherecontains(
+                    ri!deletedApplicationStatusHistoryRecords[#"urn:appian:record-field:v1:6d21e3ff-a7b1-4499-91aa-d0c096c650b8/1a899028-7c26-4c05-b5fa-8453d68380ab"],
+                    index(local!recordCopy, #"urn:appian:record-field:v1:b4746a9d-830f-4305-a131-77b29f308d58/485a1ee2-4382-4abc-8f5a-ee5efb093f04/1a899028-7c26-4c05-b5fa-8453d68380ab", {})
+                  )
+                ),
+                index(local!recordCopy, #"urn:appian:record-relationship:v1:b4746a9d-830f-4305-a131-77b29f308d58/485a1ee2-4382-4abc-8f5a-ee5efb093f04", {})
+              ) = ri!loanApplication[#"urn:appian:record-relationship:v1:b4746a9d-830f-4305-a131-77b29f308d58/485a1ee2-4382-4abc-8f5a-ee5efb093f04"]
+            )
+          ),
+          {},
+          #"SYSTEM_SYSRULES_forEach"(
+            items: ri!loanApplication[#"urn:appian:record-relationship:v1:b4746a9d-830f-4305-a131-77b29f308d58/485a1ee2-4382-4abc-8f5a-ee5efb093f04"],
+            expression: if(
+              a!isNullOrEmpty(
+                fv!item[#"urn:appian:record-field:v1:6d21e3ff-a7b1-4499-91aa-d0c096c650b8/1a899028-7c26-4c05-b5fa-8453d68380ab"]
+              ),
+              {
+                a!save(
+                  target: fv!item[#"urn:appian:record-field:v1:6d21e3ff-a7b1-4499-91aa-d0c096c650b8/8cde2e6d-2e63-47b6-b2cd-6b88b5cbf2d5"],
+                  value: loggedInUser()
+                ),
+                a!save(
+                  target: fv!item[#"urn:appian:record-field:v1:6d21e3ff-a7b1-4499-91aa-d0c096c650b8/437ec597-6544-4ab3-b0c7-e2e55f50fa1b"],
+                  value: now()
+                )
+              },
+              if(
+                not(
+                  index(
+                    local!recordCopy[#"urn:appian:record-relationship:v1:b4746a9d-830f-4305-a131-77b29f308d58/485a1ee2-4382-4abc-8f5a-ee5efb093f04"],
+                    wherecontains(fv!item[#"urn:appian:record-field:v1:6d21e3ff-a7b1-4499-91aa-d0c096c650b8/1a899028-7c26-4c05-b5fa-8453d68380ab"], local!recordCopy[#"urn:appian:record-field:v1:b4746a9d-830f-4305-a131-77b29f308d58/485a1ee2-4382-4abc-8f5a-ee5efb093f04/1a899028-7c26-4c05-b5fa-8453d68380ab"])[1],
+                    null
+                  ) = fv!item
+                ),
+                {
+                  a!save(
+                    target: fv!item[#"urn:appian:record-field:v1:6d21e3ff-a7b1-4499-91aa-d0c096c650b8/78005bbf-5e5e-49c5-978e-5b8239039047"],
+                    value: loggedInUser()
+                  ),
+                  a!save(
+                    target: fv!item[#"urn:appian:record-field:v1:6d21e3ff-a7b1-4499-91aa-d0c096c650b8/5a5ffc00-de49-4af8-92b4-fd831eeb98f5"],
+                    value: now()
+                  )
+                },
+                {}
+              )
+            )
+          )
+        ),
+        if(
+          or(
+            a!isNullOrEmpty(ri!loanApplication[#"urn:appian:record-relationship:v1:b4746a9d-830f-4305-a131-77b29f308d58/ee5f1269-7815-4fd5-8015-cb630a4e36a2"]),
+            /* Checking that the only modifications to rows were deletes */
+            and(
+              if(
+                a!isNotNullOrEmpty(ri!deletedApplicationAssignmentRecords),
+                remove(
+                  index(local!recordCopy, #"urn:appian:record-relationship:v1:b4746a9d-830f-4305-a131-77b29f308d58/ee5f1269-7815-4fd5-8015-cb630a4e36a2", {}),
+                  wherecontains(
+                    ri!deletedApplicationAssignmentRecords[#"urn:appian:record-field:v1:91e36de5-8f2f-4f7b-853a-bc87ab2df2eb/989483a4-b22b-4236-9998-d93d76e7ba6f"],
+                    index(local!recordCopy, #"urn:appian:record-field:v1:b4746a9d-830f-4305-a131-77b29f308d58/ee5f1269-7815-4fd5-8015-cb630a4e36a2/989483a4-b22b-4236-9998-d93d76e7ba6f", {})
+                  )
+                ),
+                index(local!recordCopy, #"urn:appian:record-relationship:v1:b4746a9d-830f-4305-a131-77b29f308d58/ee5f1269-7815-4fd5-8015-cb630a4e36a2", {})
+              ) = ri!loanApplication[#"urn:appian:record-relationship:v1:b4746a9d-830f-4305-a131-77b29f308d58/ee5f1269-7815-4fd5-8015-cb630a4e36a2"]
+            )
+          ),
+          {},
+          #"SYSTEM_SYSRULES_forEach"(
+            items: ri!loanApplication[#"urn:appian:record-relationship:v1:b4746a9d-830f-4305-a131-77b29f308d58/ee5f1269-7815-4fd5-8015-cb630a4e36a2"],
+            expression: if(
+              a!isNullOrEmpty(
+                fv!item[#"urn:appian:record-field:v1:91e36de5-8f2f-4f7b-853a-bc87ab2df2eb/989483a4-b22b-4236-9998-d93d76e7ba6f"]
+              ),
+              {
+                a!save(
+                  target: fv!item[#"urn:appian:record-field:v1:91e36de5-8f2f-4f7b-853a-bc87ab2df2eb/9fd502a9-7d20-4cb8-a163-0cb7b7ce2afb"],
+                  value: loggedInUser()
+                ),
+                a!save(
+                  target: fv!item[#"urn:appian:record-field:v1:91e36de5-8f2f-4f7b-853a-bc87ab2df2eb/c2abc1d6-8a1b-4660-8942-c9de42c60aeb"],
+                  value: now()
+                )
+              },
+              if(
+                not(
+                  index(
+                    local!recordCopy[#"urn:appian:record-relationship:v1:b4746a9d-830f-4305-a131-77b29f308d58/ee5f1269-7815-4fd5-8015-cb630a4e36a2"],
+                    wherecontains(fv!item[#"urn:appian:record-field:v1:91e36de5-8f2f-4f7b-853a-bc87ab2df2eb/989483a4-b22b-4236-9998-d93d76e7ba6f"], local!recordCopy[#"urn:appian:record-field:v1:b4746a9d-830f-4305-a131-77b29f308d58/ee5f1269-7815-4fd5-8015-cb630a4e36a2/989483a4-b22b-4236-9998-d93d76e7ba6f"])[1],
+                    null
+                  ) = fv!item
+                ),
+                {
+                  a!save(
+                    target: fv!item[#"urn:appian:record-field:v1:91e36de5-8f2f-4f7b-853a-bc87ab2df2eb/ba2467e5-2b91-47e6-9d0e-3f78d51a94b4"],
+                    value: loggedInUser()
+                  ),
+                  a!save(
+                    target: fv!item[#"urn:appian:record-field:v1:91e36de5-8f2f-4f7b-853a-bc87ab2df2eb/ea0c99b2-41e2-4217-9d71-950a8dd50e10"],
+                    value: now()
+                  )
+                },
+                {}
+              )
+            )
+          )
+        ),
+        if(
+          or(
+            a!isNullOrEmpty(ri!loanApplication[#"urn:appian:record-relationship:v1:b4746a9d-830f-4305-a131-77b29f308d58/151ea738-ed3e-4df5-b242-41d09a317f03"]),
+            /* Checking that the only modifications to rows were deletes */
+            and(
+              if(
+                a!isNotNullOrEmpty(ri!deletedNotificationRecords),
+                remove(
+                  index(local!recordCopy, #"urn:appian:record-relationship:v1:b4746a9d-830f-4305-a131-77b29f308d58/151ea738-ed3e-4df5-b242-41d09a317f03", {}),
+                  wherecontains(
+                    ri!deletedNotificationRecords[#"urn:appian:record-field:v1:15e560b7-b0b5-41aa-b729-80be1490e8dd/afcfdfdf-6029-47bb-82fa-c1520810583e"],
+                    index(local!recordCopy, #"urn:appian:record-field:v1:b4746a9d-830f-4305-a131-77b29f308d58/151ea738-ed3e-4df5-b242-41d09a317f03/afcfdfdf-6029-47bb-82fa-c1520810583e", {})
+                  )
+                ),
+                index(local!recordCopy, #"urn:appian:record-relationship:v1:b4746a9d-830f-4305-a131-77b29f308d58/151ea738-ed3e-4df5-b242-41d09a317f03", {})
+              ) = ri!loanApplication[#"urn:appian:record-relationship:v1:b4746a9d-830f-4305-a131-77b29f308d58/151ea738-ed3e-4df5-b242-41d09a317f03"]
+            )
+          ),
+          {},
+          #"SYSTEM_SYSRULES_forEach"(
+            items: ri!loanApplication[#"urn:appian:record-relationship:v1:b4746a9d-830f-4305-a131-77b29f308d58/151ea738-ed3e-4df5-b242-41d09a317f03"],
+            expression: if(
+              a!isNullOrEmpty(
+                fv!item[#"urn:appian:record-field:v1:15e560b7-b0b5-41aa-b729-80be1490e8dd/afcfdfdf-6029-47bb-82fa-c1520810583e"]
+              ),
+              {
+                a!save(
+                  target: fv!item[#"urn:appian:record-field:v1:15e560b7-b0b5-41aa-b729-80be1490e8dd/3db1bd78-c0fa-4c36-8d16-aec1b319f2d8"],
+                  value: loggedInUser()
+                ),
+                a!save(
+                  target: fv!item[#"urn:appian:record-field:v1:15e560b7-b0b5-41aa-b729-80be1490e8dd/775e2720-ade8-4bda-921a-9d205fe13c0f"],
+                  value: now()
+                )
+              },
+              if(
+                not(
+                  index(
+                    local!recordCopy[#"urn:appian:record-relationship:v1:b4746a9d-830f-4305-a131-77b29f308d58/151ea738-ed3e-4df5-b242-41d09a317f03"],
+                    wherecontains(fv!item[#"urn:appian:record-field:v1:15e560b7-b0b5-41aa-b729-80be1490e8dd/afcfdfdf-6029-47bb-82fa-c1520810583e"], local!recordCopy[#"urn:appian:record-field:v1:b4746a9d-830f-4305-a131-77b29f308d58/151ea738-ed3e-4df5-b242-41d09a317f03/afcfdfdf-6029-47bb-82fa-c1520810583e"])[1],
+                    null
+                  ) = fv!item
+                ),
+                {
+                  a!save(
+                    target: fv!item[#"urn:appian:record-field:v1:15e560b7-b0b5-41aa-b729-80be1490e8dd/c5dfe832-996f-425c-93b3-e7cf7cf2f81b"],
+                    value: loggedInUser()
+                  ),
+                  a!save(
+                    target: fv!item[#"urn:appian:record-field:v1:15e560b7-b0b5-41aa-b729-80be1490e8dd/b0e9f114-6fe9-4833-af11-7275a10636aa"],
+                    value: now()
+                  )
+                },
+                {}
+              )
+            )
+          )
+        )
+      },
+      style: "SOLID",
+      showWhen: fv!isLastStep
+    ),
+    secondaryButtons: #"SYSTEM_SYSRULES_buttonWidget_v1"(
+      label: "Cancel",
+      submit: true,
+      validate: false,
+      saveInto: ri!cancel,
+      style: "LINK",
+      value: true
+    ),
+    style: "DOT_VERTICAL",
+    showTitleBarDivider: false,
+    contentsWidth: "FULL"
+  )
+)</definition>
+        <namedTypedValue>
+            <name>loanApplication</name>
+            <type>
+                <name>b4746a9d-830f-4305-a131-77b29f308d58</name>
+                <namespace>urn:com:appian:recordtype:datatype</namespace>
+            </type>
+        </namedTypedValue>
+        <namedTypedValue>
+            <name>deletedDocumentRecords</name>
+            <type>
+                <name>fc1179fe-d885-407f-8c25-f8d964a843dd?list</name>
+                <namespace>urn:com:appian:recordtype:datatype</namespace>
+            </type>
+        </namedTypedValue>
+        <namedTypedValue>
+            <name>deletedApplicationStatusHistoryRecords</name>
+            <type>
+                <name>6d21e3ff-a7b1-4499-91aa-d0c096c650b8?list</name>
+                <namespace>urn:com:appian:recordtype:datatype</namespace>
+            </type>
+        </namedTypedValue>
+        <namedTypedValue>
+            <name>deletedApplicationAssignmentRecords</name>
+            <type>
+                <name>91e36de5-8f2f-4f7b-853a-bc87ab2df2eb?list</name>
+                <namespace>urn:com:appian:recordtype:datatype</namespace>
+            </type>
+        </namedTypedValue>
+        <namedTypedValue>
+            <name>deletedNotificationRecords</name>
+            <type>
+                <name>15e560b7-b0b5-41aa-b729-80be1490e8dd?list</name>
+                <namespace>urn:com:appian:recordtype:datatype</namespace>
+            </type>
+        </namedTypedValue>
+        <namedTypedValue>
+            <name>cancel</name>
+            <type>
+                <name>boolean</name>
+                <namespace>http://www.w3.org/2001/XMLSchema</namespace>
+            </type>
+        </namedTypedValue>
+        <namedTypedValue>
+            <name>isUpdate</name>
+            <description>Tracks whether this form is being used to create a new record or update an existing one</description>
+            <type>
+                <name>boolean</name>
+                <namespace>http://www.w3.org/2001/XMLSchema</namespace>
+            </type>
+        </namedTypedValue>
+        <preferredEditor>interface</preferredEditor>
+        <offlineEnabled>false</offlineEnabled>
+        <isCustom>false</isCustom>
+    </interface>
+    <roleMap public="true">
+        <role inherit="true" allowForAll="false" name="readers">
+            <users/>
+            <groups/>
+        </role>
+        <role inherit="true" allowForAll="false" name="authors">
+            <users/>
+            <groups/>
+        </role>
+        <role inherit="true" allowForAll="false" name="administrators">
+            <users/>
+            <groups/>
+        </role>
+        <role inherit="false" allowForAll="false" name="denyReaders">
+            <users/>
+            <groups/>
+        </role>
+        <role inherit="false" allowForAll="false" name="denyAuthors">
+            <users/>
+            <groups/>
+        </role>
+        <role inherit="false" allowForAll="false" name="denyAdministrators">
+            <users/>
+            <groups/>
+        </role>
+    </roleMap>
+    <history>
+        <historyInfo versionUuid="01fa2152-9f0a-49cd-8f9d-a576c3a6ec32"/>
+    </history>
+</contentHaul>

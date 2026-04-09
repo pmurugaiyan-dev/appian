@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<groupHaul xmlns:a="http://www.appian.com/ae/types/2009">
+    <versionUuid>4477fe14-fcbf-48ca-b64a-1caed41256ee</versionUuid>
+    <group>
+        <name>LAA Users</name>
+        <securityMap>SECURITYMAP_TEAM</securityMap>
+        <uuid>4477fe14-fcbf-48ca-b64a-1caed41256ee</uuid>
+        <groupTypeUuid>SYSTEM_GROUP_TYPE_CUSTOM</groupTypeUuid>
+        <description>Assigns Viewer permissions to users for objects in the application</description>
+        <delegatedCreation>false</delegatedCreation>
+        <memberPolicy>MEMBERPOLICY_CLOSED</memberPolicy>
+        <viewingPolicy>VIEWINGPOLICY_LOW</viewingPolicy>
+        <attributes/>
+    </group>
+    <members>
+        <users/>
+        <groups>
+            <groupUuid>ae518db9-2462-4d23-adb7-9fbbd5f62a7e</groupUuid>
+            <groupUuid>_e-0000ef63-1cd6-8000-9b35-01075c01075c_1666</groupUuid>
+            <groupUuid>_e-0000ef63-1cd6-8000-9b35-01075c01075c_1668</groupUuid>
+        </groups>
+    </members>
+    <admins>
+        <users/>
+        <groups>
+            <groupUuid>ae518db9-2462-4d23-adb7-9fbbd5f62a7e</groupUuid>
+        </groups>
+    </admins>
+    <ruleSet/>
+    <history>
+        <historyInfo versionUuid="4477fe14-fcbf-48ca-b64a-1caed41256ee"/>
+    </history>
+</groupHaul>

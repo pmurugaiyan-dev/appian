@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<processModelFolderHaul xmlns:a="http://www.appian.com/ae/types/2009">
+    <versionUuid>87b874d9-1cab-4997-a8cb-014d1a098b81</versionUuid>
+    <processModelFolder>
+        <name>LAA Process Models</name>
+        <uuid>14238938-576b-49f5-b456-53129cdd7d5c</uuid>
+        <description>Stores process models for the application</description>
+    </processModelFolder>
+    <roleMap>
+        <role name="ADMIN_OWNER">
+            <users/>
+            <groups>
+                <groupUuid>ae518db9-2462-4d23-adb7-9fbbd5f62a7e</groupUuid>
+            </groups>
+        </role>
+        <role name="EDITOR">
+            <users/>
+            <groups/>
+        </role>
+        <role name="EXPLICIT_NONMEMBER">
+            <users/>
+            <groups/>
+        </role>
+        <role name="VIEWER">
+            <users/>
+            <groups>
+                <groupUuid>4477fe14-fcbf-48ca-b64a-1caed41256ee</groupUuid>
+            </groups>
+        </role>
+        <role name="MANAGER">
+            <users/>
+            <groups/>
+        </role>
+        <role name="INITIATOR">
+            <users/>
+            <groups/>
+        </role>
+    </roleMap>
+    <history>
+        <historyInfo versionUuid="87b874d9-1cab-4997-a8cb-014d1a098b81"/>
+    </history>
+</processModelFolderHaul>

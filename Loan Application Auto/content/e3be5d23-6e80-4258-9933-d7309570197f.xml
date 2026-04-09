@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<contentHaul xmlns:a="http://www.appian.com/ae/types/2009">
+    <versionUuid>_a-0000ef63-1cd6-8000-9be8-011c48011c48_168208</versionUuid>
+    <rule>
+        <name>LAA_EMICalculation</name>
+        <uuid>e3be5d23-6e80-4258-9933-d7309570197f</uuid>
+        <description>Calculates the Equated Monthly Installment for approved loan applications</description>
+        <parentUuid>39a01ec0-f6ac-4466-9b6d-cfb25708436b</parentUuid>
+        <visibility>
+            <advertise>false</advertise>
+            <hierarchy>true</hierarchy>
+            <indexable>true</indexable>
+            <quota>false</quota>
+            <searchable>true</searchable>
+            <system>false</system>
+            <unlogged>false</unlogged>
+        </visibility>
+        <definition>a!localVariables(
+  local!principal: a!defaultValue(ri!principalAmount, 0),
+  local!annualRate: a!defaultValue(ri!annualInterestRate, 0),
+  local!tenure: a!defaultValue(ri!tenureInMonths, 0),
+  local!monthlyIncome: a!defaultValue(ri!monthlyIncome, 0),
+
+  local!monthlyRate: local!annualRate / 12 / 100,
+
+  local!emi: if(
+    or(local!principal &lt;= 0, local!tenure &lt;= 0, local!monthlyRate &lt;= 0),
+    0,
+    round(
+      (local!principal * local!monthlyRate * power(1 + local!monthlyRate, local!tenure)) / 
+      (power(1 + local!monthlyRate, local!tenure) - 1),
+      2
+    )
+  ),
+
+  local!totalAmountPayable: round(local!emi * local!tenure, 2),
+  local!totalInterestPayable: round(local!totalAmountPayable - local!principal, 2),
+
+  local!emiToIncomeRatio: if(
+    local!monthlyIncome &lt;= 0,
+    0,
+    round((local!emi / local!monthlyIncome) * 100, 2)
+  ),
+
+  local!emiBurdenFlag: if(
+    local!emiToIncomeRatio &gt; 40,
+    "High EMI Burden",
+    if(
+      local!emiToIncomeRatio &lt;= 30, "Comfortable EMI",
+      "Manageable EMI"
+    )
+  ),
+
+  a!map(
+    "emi": local!emi,
+    "totalAmountPayable": local!totalAmountPayable,
+    "totalInterestPayable": local!totalInterestPayable,
+    "emiToIncomeRatio": local!emiToIncomeRatio,
+    "emiBurdenClassification": local!emiBurdenFlag
+  )
+)
+</definition>
+        <namedTypedValue>
+            <name>principalAmount</name>
+            <description>Approved loan principal amount</description>
+            <type>
+                <name>double</name>
+                <namespace>http://www.w3.org/2001/XMLSchema</namespace>
+            </type>
+        </namedTypedValue>
+        <namedTypedValue>
+            <name>annualInterestRate</name>
+            <description>Annual interest rate in percentage</description>
+            <type>
+                <name>double</name>
+                <namespace>http://www.w3.org/2001/XMLSchema</namespace>
+            </type>
+        </namedTypedValue>
+        <namedTypedValue>
+            <name>tenureInMonths</name>
+            <description>Loan tenure in months</description>
+            <type>
+                <name>int</name>
+                <namespace>http://www.w3.org/2001/XMLSchema</namespace>
+            </type>
+        </namedTypedValue>
+        <namedTypedValue>
+            <name>monthlyIncome</name>
+            <description>Applicant's monthly income for EMI burden calculation</description>
+            <type>
+                <name>double</name>
+                <namespace>http://www.w3.org/2001/XMLSchema</namespace>
+            </type>
+        </namedTypedValue>
+        <preferredEditor>legacy</preferredEditor>
+        <offlineEnabled>false</offlineEnabled>
+    </rule>
+    <roleMap public="true">
+        <role inherit="true" allowForAll="false" name="readers">
+            <users/>
+            <groups/>
+        </role>
+        <role inherit="true" allowForAll="false" name="authors">
+            <users/>
+            <groups/>
+        </role>
+        <role inherit="true" allowForAll="false" name="administrators">
+            <users>
+                <userUuid>prabu.murugaiyan@wipro.com</userUuid>
+            </users>
+            <groups/>
+        </role>
+        <role inherit="false" allowForAll="false" name="denyReaders">
+            <users/>
+            <groups/>
+        </role>
+        <role inherit="false" allowForAll="false" name="denyAuthors">
+            <users/>
+            <groups/>
+        </role>
+        <role inherit="false" allowForAll="false" name="denyAdministrators">
+            <users/>
+            <groups/>
+        </role>
+    </roleMap>
+    <history>
+        <historyInfo versionUuid="_a-0000ef63-1cd6-8000-9be8-011c48011c48_168208"/>
+    </history>
+</contentHaul>

@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<siteHaul xmlns:a="http://www.appian.com/ae/types/2009" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <versionUuid>71d6887e-df11-4f32-86fc-48af0254fbe2</versionUuid>
+  <site a:uuid="f61852de-488a-48c7-b135-d2be2a1e16ee" name="LAA Loan Application Auto">
+    <description>Site for Loan Application Auto</description>
+    <urlStub>loan-application-auto</urlStub>
+    <page a:uuid="7bc73906-8050-4edb-9ab1-3e26a33a557a">
+      <staticName>Loan Application Portal</staticName>
+      <urlStub>loan-application-portal</urlStub>
+      <uiObject a:uuid="f2982d5f-6225-4744-af27-42117579df9e" xsi:type="a:ContentFreeformRule"/>
+      <visibilityExpr>fn!true()</visibilityExpr>
+      <pageWidth>FULL</pageWidth>
+      <areUrlParamsEncrypted>true</areUrlParamsEncrypted>
+      <autoContextUpdateEnabled>false</autoContextUpdateEnabled>
+      <siteBrandingEnabled>true</siteBrandingEnabled>
+      <darkThemeEnabled>false</darkThemeEnabled>
+    </page>
+    <page a:uuid="22dc8f6b-29aa-4c37-9ef3-5f31e7b05a4e">
+      <staticName>Loan Officer Dashboard</staticName>
+      <urlStub>loan-officer-dashboard</urlStub>
+      <uiObject a:uuid="6b41f472-ca7d-4fe7-9f2d-949edb3b6cba" xsi:type="a:ContentFreeformRule"/>
+      <visibilityExpr>fn!true()</visibilityExpr>
+      <pageWidth>FULL</pageWidth>
+      <areUrlParamsEncrypted>true</areUrlParamsEncrypted>
+      <autoContextUpdateEnabled>false</autoContextUpdateEnabled>
+      <siteBrandingEnabled>true</siteBrandingEnabled>
+      <darkThemeEnabled>false</darkThemeEnabled>
+    </page>
+    <page a:uuid="cbfd28f4-b556-4567-938a-252c10b79d65">
+      <staticName>Reports and Dashboards</staticName>
+      <urlStub>reports-and-dashboards</urlStub>
+      <uiObject xsi:type="a:DataFabricInsightsHome"/>
+      <pageWidth>FULL</pageWidth>
+      <areUrlParamsEncrypted>true</areUrlParamsEncrypted>
+      <autoContextUpdateEnabled>false</autoContextUpdateEnabled>
+      <siteBrandingEnabled>true</siteBrandingEnabled>
+      <darkThemeEnabled>false</darkThemeEnabled>
+      <dfiSitePageConfig>
+        <contextType>FILTERED</contextType>
+        <contextRecordTypeUuids>
+          <uuid>a5cfe86f-e7fe-4be2-9210-6359ec6601c0</uuid>
+          <uuid>cb0e5628-121a-43b7-b653-eb5bbb1ce3ab</uuid>
+          <uuid>1dc87ea2-ca2f-4518-bb4d-3c1c1cd9700e</uuid>
+          <uuid>34ad1443-8c27-4793-9a5e-dad9c8aedb4d</uuid>
+          <uuid>5d27ba74-07ba-4548-a8cb-e5d084735893</uuid>
+          <uuid>6d21e3ff-a7b1-4499-91aa-d0c096c650b8</uuid>
+          <uuid>9a0a7d4b-7974-4ccc-a34a-c50a53cb9f37</uuid>
+          <uuid>fc1179fe-d885-407f-8c25-f8d964a843dd</uuid>
+          <uuid>f19da33e-bd08-446c-abaa-c22c93048164</uuid>
+          <uuid>91e36de5-8f2f-4f7b-853a-bc87ab2df2eb</uuid>
+          <uuid>15e560b7-b0b5-41aa-b729-80be1490e8dd</uuid>
+          <uuid>b4746a9d-830f-4305-a131-77b29f308d58</uuid>
+          <uuid>2d9a68ec-089c-46f5-9eee-974b1d8055af</uuid>
+          <uuid>66a6c05a-2a0b-4b5b-8711-be5673dbe24f</uuid>
+          <uuid>8ebce148-70a3-41d6-b517-20281f50cfe1</uuid>
+        </contextRecordTypeUuids>
+      </dfiSitePageConfig>
+    </page>
+    <visibility>268435456</visibility>
+    <headerBackgroundColor>#0398fc</headerBackgroundColor>
+    <logoRef a:uuid="SYSTEM_CONTENT_SITES_DEFAULT_LOGO" xsi:type="a:CollaborationDocument"/>
+    <accentColor>#d94818</accentColor>
+    <showName>false</showName>
+    <tempoLinkVisibility>HIDDEN</tempoLinkVisibility>
+    <showRecordNews>false</showRecordNews>
+    <tasksInSitesVisibility>HIDDEN</tasksInSitesVisibility>
+    <staticLogoAltText>Logo</staticLogoAltText>
+    <buttonShape>ROUNDED</buttonShape>
+    <loadingBarColor>#fc0330</loadingBarColor>
+    <navigationBarStyle>STYLE2</navigationBarStyle>
+    <inputShape>SEMI_ROUNDED</inputShape>
+    <isSystem>false</isSystem>
+    <displayName>Loan Application Auto</displayName>
+    <isStaticDisplayName>true</isStaticDisplayName>
+    <nameExprIsEvaluable>true</nameExprIsEvaluable>
+    <primaryNavLayoutType>TOPBAR</primaryNavLayoutType>
+    <buttonLabelCase>UPPERCASE</buttonLabelCase>
+    <dialogShape>SQUARED</dialogShape>
+    <pageNameCase>UPPERCASE</pageNameCase>
+    <showUserProfile>true</showUserProfile>
+    <showUserSettings>true</showUserSettings>
+  </site>
+  <roleMap>
+    <role name="site_administrator">
+      <users>
+        <userUuid>prabu.murugaiyan@wipro.com</userUuid>
+      </users>
+      <groups>
+        <groupUuid>ae518db9-2462-4d23-adb7-9fbbd5f62a7e</groupUuid>
+      </groups>
+    </role>
+    <role name="site_viewer">
+      <users/>
+      <groups>
+        <groupUuid>4477fe14-fcbf-48ca-b64a-1caed41256ee</groupUuid>
+      </groups>
+    </role>
+  </roleMap>
+  <history>
+    <historyInfo versionUuid="71d6887e-df11-4f32-86fc-48af0254fbe2"/>
+  </history>
+</siteHaul>

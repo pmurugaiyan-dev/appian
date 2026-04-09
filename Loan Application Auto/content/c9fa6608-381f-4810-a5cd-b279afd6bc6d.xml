@@ -1,0 +1,160 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<contentHaul xmlns:a="http://www.appian.com/ae/types/2009">
+    <versionUuid>_a-0000ef63-1cd6-8000-9be8-011c48011c48_168213</versionUuid>
+    <rule>
+        <name>LAA_InterestRateDetermination</name>
+        <uuid>c9fa6608-381f-4810-a5cd-b279afd6bc6d</uuid>
+        <description>Determines the applicable interest rate based on risk profile, loan amount, and market conditions</description>
+        <parentUuid>39a01ec0-f6ac-4466-9b6d-cfb25708436b</parentUuid>
+        <visibility>
+            <advertise>false</advertise>
+            <hierarchy>true</hierarchy>
+            <indexable>true</indexable>
+            <quota>false</quota>
+            <searchable>true</searchable>
+            <system>false</system>
+            <unlogged>false</unlogged>
+        </visibility>
+        <definition>a!localVariables(
+  local!marketRate: a!defaultValue(ri!currentMarketRate, 10.0),
+  local!riskProfile: a!defaultValue(ri!riskProfile, ""),
+  local!loanAmount: a!defaultValue(ri!loanAmount, 0),
+  local!tenure: a!defaultValue(ri!tenureMonths, 60),
+  local!existingCustomer: a!defaultValue(ri!isExistingCustomer, false),
+  local!relationshipYears: a!defaultValue(ri!customerRelationshipYears, 0),
+
+  local!baseRate: local!marketRate,
+
+  local!riskAdjustment: a!match(
+    value: lower(trim(local!riskProfile)),
+    equals: "low risk", then: -1.5,
+    equals: "medium risk", then: 0,
+    equals: "high risk", then: 2.0,
+    equals: "very high risk", then: 4.0,
+    default: 0
+  ),
+
+  local!loanAmountAdjustment: a!match(
+    value: local!loanAmount,
+    whenTrue: fv!value &gt;= 200000,
+    then: -0.8,
+    whenTrue: fv!value &gt;= 100000,
+    then: -0.5,
+    whenTrue: fv!value &lt; 25000,
+    then: 0.5,
+    default: 0
+  ),
+
+  local!tenureAdjustment: a!match(
+    value: local!tenure,
+    whenTrue: fv!value &lt;= 24,
+    then: -0.2,
+    whenTrue: fv!value &gt;= 72,
+    then: 0.3,
+    default: 0
+  ),
+
+  local!relationshipBonus: if(
+    local!existingCustomer,
+    a!match(
+      value: local!relationshipYears,
+      whenTrue: fv!value &gt; 5,
+      then: -0.5,
+      whenTrue: fv!value &gt; 2,
+      then: -0.25,
+      default: 0
+    ),
+    0
+  ),
+
+  local!calculatedRate: local!baseRate + local!riskAdjustment + local!loanAmountAdjustment + local!tenureAdjustment + local!relationshipBonus,
+
+  local!finalRate: max(6.0, min(18.0, local!calculatedRate)),
+
+  round(local!finalRate, 2)
+)
+</definition>
+        <namedTypedValue>
+            <name>currentMarketRate</name>
+            <description>Current market interest rate, defaults to 10.0% if not provided</description>
+            <type>
+                <name>double</name>
+                <namespace>http://www.w3.org/2001/XMLSchema</namespace>
+            </type>
+        </namedTypedValue>
+        <namedTypedValue>
+            <name>riskProfile</name>
+            <description>Risk profile classification: Low Risk, Medium Risk, High Risk, Very High Risk</description>
+            <type>
+                <name>string</name>
+                <namespace>http://www.w3.org/2001/XMLSchema</namespace>
+            </type>
+            <value/>
+        </namedTypedValue>
+        <namedTypedValue>
+            <name>loanAmount</name>
+            <description>Requested loan amount in dollars</description>
+            <type>
+                <name>double</name>
+                <namespace>http://www.w3.org/2001/XMLSchema</namespace>
+            </type>
+        </namedTypedValue>
+        <namedTypedValue>
+            <name>tenureMonths</name>
+            <description>Loan tenure in months</description>
+            <type>
+                <name>int</name>
+                <namespace>http://www.w3.org/2001/XMLSchema</namespace>
+            </type>
+        </namedTypedValue>
+        <namedTypedValue>
+            <name>isExistingCustomer</name>
+            <description>Whether applicant is an existing customer</description>
+            <type>
+                <name>boolean</name>
+                <namespace>http://www.w3.org/2001/XMLSchema</namespace>
+            </type>
+        </namedTypedValue>
+        <namedTypedValue>
+            <name>customerRelationshipYears</name>
+            <description>Years of relationship with the bank for existing customers</description>
+            <type>
+                <name>double</name>
+                <namespace>http://www.w3.org/2001/XMLSchema</namespace>
+            </type>
+        </namedTypedValue>
+        <preferredEditor>legacy</preferredEditor>
+        <offlineEnabled>false</offlineEnabled>
+    </rule>
+    <roleMap public="true">
+        <role inherit="true" allowForAll="false" name="readers">
+            <users/>
+            <groups/>
+        </role>
+        <role inherit="true" allowForAll="false" name="authors">
+            <users/>
+            <groups/>
+        </role>
+        <role inherit="true" allowForAll="false" name="administrators">
+            <users>
+                <userUuid>prabu.murugaiyan@wipro.com</userUuid>
+            </users>
+            <groups/>
+        </role>
+        <role inherit="false" allowForAll="false" name="denyReaders">
+            <users/>
+            <groups/>
+        </role>
+        <role inherit="false" allowForAll="false" name="denyAuthors">
+            <users/>
+            <groups/>
+        </role>
+        <role inherit="false" allowForAll="false" name="denyAdministrators">
+            <users/>
+            <groups/>
+        </role>
+    </roleMap>
+    <history>
+        <historyInfo versionUuid="_a-0000ef63-1cd6-8000-9be8-011c48011c48_168213"/>
+    </history>
+</contentHaul>

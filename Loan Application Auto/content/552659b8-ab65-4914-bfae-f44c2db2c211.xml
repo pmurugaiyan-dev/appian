@@ -1,0 +1,217 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<contentHaul xmlns:a="http://www.appian.com/ae/types/2009">
+    <versionUuid>23083d39-239a-4417-9ddc-2e086feefc15</versionUuid>
+    <interface>
+        <name>LAA_CreateOrUpdateApplicationAssignment</name>
+        <uuid>552659b8-ab65-4914-bfae-f44c2db2c211</uuid>
+        <description>Form interface for creating or updating LAA Application Assignments as an action</description>
+        <parentUuid>39a01ec0-f6ac-4466-9b6d-cfb25708436b</parentUuid>
+        <visibility>
+            <advertise>false</advertise>
+            <hierarchy>true</hierarchy>
+            <indexable>true</indexable>
+            <quota>false</quota>
+            <searchable>true</searchable>
+            <system>false</system>
+            <unlogged>false</unlogged>
+        </visibility>
+        <definition>#"SYSTEM_SYSRULES_formLayout_v2"(
+  titleBar: #"SYSTEM_SYSRULES_headerTemplateFull"(
+    title: if(
+      ri!isUpdate,
+      "Update Application Assignment",
+      "Create Application Assignment"
+    ),
+    secondaryText: if(
+      ri!isUpdate,
+      "Update details for the application assignment",
+      "Enter details for the application assignment"
+    )
+  ),
+  isTitleBarFixed: true,
+  contents: {
+    #"SYSTEM_SYSRULES_cardLayout"(
+      contents: {
+        #"SYSTEM_SYSRULES_pickerFieldRecords_v2"(
+          label: "Loan Officer",
+          labelPosition: "ABOVE",
+          placeholder: "Select a loan officer",
+          maxSelections: 1,
+          recordType: #"urn:appian:record-type:v1:f19da33e-bd08-446c-abaa-c22c93048164",
+          required: true,
+          value: ri!applicationAssignment[#"urn:appian:record-field:v1:91e36de5-8f2f-4f7b-853a-bc87ab2df2eb/cdfd033c-5242-4716-b314-6ac5bf334826"],
+          saveInto: ri!applicationAssignment[#"urn:appian:record-field:v1:91e36de5-8f2f-4f7b-853a-bc87ab2df2eb/cdfd033c-5242-4716-b314-6ac5bf334826"]
+        ),
+        #"SYSTEM_SYSRULES_dropdownField_v1"(
+          label: "Ref Assignment Status",
+          labelPosition: "ABOVE",
+          placeholder: "Select a ref assignment status",
+          searchDisplay: "AUTO",
+          required: true,
+          marginAbove: "LESS",
+          data: #"urn:appian:record-type:v1:2d9a68ec-089c-46f5-9eee-974b1d8055af",
+          choiceLabels: #"urn:appian:record-field:v1:2d9a68ec-089c-46f5-9eee-974b1d8055af/9b8b7054-b0ee-48cf-8215-fda7e08e1acb",
+          choiceValues: #"urn:appian:record-field:v1:2d9a68ec-089c-46f5-9eee-974b1d8055af/6b30d309-74b7-429a-a045-54b88678f6ad",
+          value: ri!applicationAssignment[#"urn:appian:record-field:v1:91e36de5-8f2f-4f7b-853a-bc87ab2df2eb/52488dac-82a7-4118-8fc1-c229a7adcbcb"],
+          saveInto: ri!applicationAssignment[#"urn:appian:record-field:v1:91e36de5-8f2f-4f7b-853a-bc87ab2df2eb/52488dac-82a7-4118-8fc1-c229a7adcbcb"]
+        ),
+        #"SYSTEM_SYSRULES_pickerFieldRecords_v2"(
+          label: "Loan Application",
+          labelPosition: "ABOVE",
+          placeholder: "Select a loan application",
+          maxSelections: 1,
+          recordType: #"urn:appian:record-type:v1:b4746a9d-830f-4305-a131-77b29f308d58",
+          required: true,
+          value: ri!applicationAssignment[#"urn:appian:record-field:v1:91e36de5-8f2f-4f7b-853a-bc87ab2df2eb/6309ff4e-9533-46ae-89df-33157c8d539f"],
+          saveInto: ri!applicationAssignment[#"urn:appian:record-field:v1:91e36de5-8f2f-4f7b-853a-bc87ab2df2eb/6309ff4e-9533-46ae-89df-33157c8d539f"],
+          marginAbove: "LESS"
+        ),
+        #"SYSTEM_SYSRULES_pickerFieldUsers"(
+          label: "Assigned By",
+          labelPosition: "ABOVE",
+          placeholder: "Start typing to select a assigned by",
+          maxSelections: 1,
+          required: true,
+          value: ri!applicationAssignment[#"urn:appian:record-field:v1:91e36de5-8f2f-4f7b-853a-bc87ab2df2eb/23b792c7-9902-4007-94c6-7d64a2c1a890"],
+          saveInto: ri!applicationAssignment[#"urn:appian:record-field:v1:91e36de5-8f2f-4f7b-853a-bc87ab2df2eb/23b792c7-9902-4007-94c6-7d64a2c1a890"],
+          marginAbove: "LESS"
+        ),
+        #"SYSTEM_SYSRULES_dateTimeField"(
+          label: "Assigned Date",
+          labelPosition: "ABOVE",
+          required: true,
+          value: ri!applicationAssignment[#"urn:appian:record-field:v1:91e36de5-8f2f-4f7b-853a-bc87ab2df2eb/60a4e4b4-e2be-4a83-996c-ae8450e86cb2"],
+          saveInto: ri!applicationAssignment[#"urn:appian:record-field:v1:91e36de5-8f2f-4f7b-853a-bc87ab2df2eb/60a4e4b4-e2be-4a83-996c-ae8450e86cb2"],
+          marginAbove: "LESS"
+        ),
+        #"SYSTEM_SYSRULES_checkboxField_v1"(
+          labelPosition: "COLLAPSED",
+          spacing: "MORE",
+          choiceLabels: { "Is Active" },
+          choiceValues: { true },
+          value: if(
+            ri!applicationAssignment[#"urn:appian:record-field:v1:91e36de5-8f2f-4f7b-853a-bc87ab2df2eb/36c7fcc3-cf36-4e44-9764-679e8fde279b"],
+            true,
+            null
+          ),
+          saveInto: a!save(
+            ri!applicationAssignment[#"urn:appian:record-field:v1:91e36de5-8f2f-4f7b-853a-bc87ab2df2eb/36c7fcc3-cf36-4e44-9764-679e8fde279b"],
+            if(isnull(save!value), false, true)
+          ),
+          marginAbove: "STANDARD"
+        )
+      },
+      shape: "SEMI_ROUNDED",
+      padding: "MORE",
+      style: "NONE"
+    )
+  },
+  buttons: #"SYSTEM_SYSRULES_ButtonLayout"(
+    primaryButtons: {
+      #"SYSTEM_SYSRULES_buttonWidget_v1"(
+        label: if(
+          ri!isUpdate,
+          "Save",
+          "Create"
+        ),
+        submit: true,
+        validate: true,
+        saveInto: {
+          if(
+            ri!isUpdate,
+            {
+              a!save(
+                target: ri!applicationAssignment[#"urn:appian:record-field:v1:91e36de5-8f2f-4f7b-853a-bc87ab2df2eb/ba2467e5-2b91-47e6-9d0e-3f78d51a94b4"],
+                value: loggedInUser()
+              ),
+              a!save(
+                target: ri!applicationAssignment[#"urn:appian:record-field:v1:91e36de5-8f2f-4f7b-853a-bc87ab2df2eb/ea0c99b2-41e2-4217-9d71-950a8dd50e10"],
+                value: now()
+              )
+            },
+            {
+              a!save(
+                target: ri!applicationAssignment[#"urn:appian:record-field:v1:91e36de5-8f2f-4f7b-853a-bc87ab2df2eb/9fd502a9-7d20-4cb8-a163-0cb7b7ce2afb"],
+                value: loggedInUser()
+              ),
+              a!save(
+                target: ri!applicationAssignment[#"urn:appian:record-field:v1:91e36de5-8f2f-4f7b-853a-bc87ab2df2eb/c2abc1d6-8a1b-4660-8942-c9de42c60aeb"],
+                value: now()
+              )
+            }
+          )
+        },
+        style: "SOLID"
+      )
+    },
+    secondaryButtons: {
+      #"SYSTEM_SYSRULES_buttonWidget_v1"(
+        label: "Cancel",
+        submit: true,
+        validate: false,
+        saveInto: ri!cancel,
+        style: "OUTLINE",
+        value: true
+      )
+    }
+  ),
+  backgroundColor: "#F6F7F9",
+  showTitleBarDivider: false,
+  contentsWidth: "FULL"
+)</definition>
+        <namedTypedValue>
+            <name>applicationAssignment</name>
+            <type>
+                <name>91e36de5-8f2f-4f7b-853a-bc87ab2df2eb</name>
+                <namespace>urn:com:appian:recordtype:datatype</namespace>
+            </type>
+        </namedTypedValue>
+        <namedTypedValue>
+            <name>cancel</name>
+            <type>
+                <name>boolean</name>
+                <namespace>http://www.w3.org/2001/XMLSchema</namespace>
+            </type>
+        </namedTypedValue>
+        <namedTypedValue>
+            <name>isUpdate</name>
+            <description>Tracks whether this form is being used to create a new record or update an existing one</description>
+            <type>
+                <name>boolean</name>
+                <namespace>http://www.w3.org/2001/XMLSchema</namespace>
+            </type>
+        </namedTypedValue>
+        <preferredEditor>interface</preferredEditor>
+        <offlineEnabled>false</offlineEnabled>
+        <isCustom>false</isCustom>
+    </interface>
+    <roleMap public="true">
+        <role inherit="true" allowForAll="false" name="readers">
+            <users/>
+            <groups/>
+        </role>
+        <role inherit="true" allowForAll="false" name="authors">
+            <users/>
+            <groups/>
+        </role>
+        <role inherit="true" allowForAll="false" name="administrators">
+            <users/>
+            <groups/>
+        </role>
+        <role inherit="false" allowForAll="false" name="denyReaders">
+            <users/>
+            <groups/>
+        </role>
+        <role inherit="false" allowForAll="false" name="denyAuthors">
+            <users/>
+            <groups/>
+        </role>
+        <role inherit="false" allowForAll="false" name="denyAdministrators">
+            <users/>
+            <groups/>
+        </role>
+    </roleMap>
+    <history>
+        <historyInfo versionUuid="23083d39-239a-4417-9ddc-2e086feefc15"/>
+    </history>
+</contentHaul>

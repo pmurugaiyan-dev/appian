@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<contentHaul xmlns:a="http://www.appian.com/ae/types/2009">
+    <versionUuid>_a-0000ef63-1cd6-8000-9be8-011c48011c48_168198</versionUuid>
+    <rule>
+        <name>LAA_CreditRiskClassification</name>
+        <uuid>f97b7f60-75ef-4755-9c62-5e4ee584c1e9</uuid>
+        <description>Classifies applicants into risk categories based on credit score, debt-to-income ratio, and employment stability</description>
+        <parentUuid>39a01ec0-f6ac-4466-9b6d-cfb25708436b</parentUuid>
+        <visibility>
+            <advertise>false</advertise>
+            <hierarchy>true</hierarchy>
+            <indexable>true</indexable>
+            <quota>false</quota>
+            <searchable>true</searchable>
+            <system>false</system>
+            <unlogged>false</unlogged>
+        </visibility>
+        <definition>a!localVariables(
+  local!creditScore: a!defaultValue(ri!creditScore, 0),
+  local!monthlyDebt: a!defaultValue(ri!monthlyDebtPayments, 0),
+  local!monthlyIncome: a!defaultValue(ri!monthlyGrossIncome, 0),
+  local!empDuration: a!defaultValue(ri!employmentDuration, 0),
+
+  local!debtToIncomeRatio: if(
+    local!monthlyIncome = 0,
+    1000,
+    round((local!monthlyDebt / local!monthlyIncome) * 100, 2)
+  ),
+
+  a!match(
+    value: 1,
+    whenTrue: and(
+      local!creditScore &gt;= 750,
+      local!debtToIncomeRatio &lt;= 30,
+      local!empDuration &gt;= 3
+    ),
+    then: "Low Risk",
+    whenTrue: or(
+      and(
+        local!creditScore &gt;= 650,
+        local!creditScore &lt;= 749,
+        local!debtToIncomeRatio &gt;= 31,
+        local!debtToIncomeRatio &lt;= 45,
+        local!empDuration &gt;= 1
+      ),
+      and(
+        local!creditScore &gt;= 700,
+        local!debtToIncomeRatio &lt;= 40
+      )
+    ),
+    then: "Medium Risk",
+    whenTrue: or(
+      and(local!creditScore &gt;= 550, local!creditScore &lt;= 649),
+      and(local!debtToIncomeRatio &gt;= 46, local!debtToIncomeRatio &lt;= 60),
+      local!empDuration &lt; 1
+    ),
+    then: "High Risk",
+    whenTrue: or(
+      local!creditScore &lt; 550,
+      local!debtToIncomeRatio &gt; 60,
+      local!empDuration = 0
+    ),
+    then: "Very High Risk",
+    default: "High Risk"
+  )
+)
+</definition>
+        <namedTypedValue>
+            <name>creditScore</name>
+            <description>Applicant's credit bureau score</description>
+            <type>
+                <name>int</name>
+                <namespace>http://www.w3.org/2001/XMLSchema</namespace>
+            </type>
+        </namedTypedValue>
+        <namedTypedValue>
+            <name>monthlyDebtPayments</name>
+            <description>Total monthly debt payments in dollars</description>
+            <type>
+                <name>double</name>
+                <namespace>http://www.w3.org/2001/XMLSchema</namespace>
+            </type>
+        </namedTypedValue>
+        <namedTypedValue>
+            <name>monthlyGrossIncome</name>
+            <description>Monthly gross income in dollars</description>
+            <type>
+                <name>double</name>
+                <namespace>http://www.w3.org/2001/XMLSchema</namespace>
+            </type>
+        </namedTypedValue>
+        <namedTypedValue>
+            <name>employmentDuration</name>
+            <description>Duration of employment in years</description>
+            <type>
+                <name>double</name>
+                <namespace>http://www.w3.org/2001/XMLSchema</namespace>
+            </type>
+        </namedTypedValue>
+        <preferredEditor>legacy</preferredEditor>
+        <offlineEnabled>false</offlineEnabled>
+    </rule>
+    <roleMap public="true">
+        <role inherit="true" allowForAll="false" name="readers">
+            <users/>
+            <groups/>
+        </role>
+        <role inherit="true" allowForAll="false" name="authors">
+            <users/>
+            <groups/>
+        </role>
+        <role inherit="true" allowForAll="false" name="administrators">
+            <users>
+                <userUuid>prabu.murugaiyan@wipro.com</userUuid>
+            </users>
+            <groups/>
+        </role>
+        <role inherit="false" allowForAll="false" name="denyReaders">
+            <users/>
+            <groups/>
+        </role>
+        <role inherit="false" allowForAll="false" name="denyAuthors">
+            <users/>
+            <groups/>
+        </role>
+        <role inherit="false" allowForAll="false" name="denyAdministrators">
+            <users/>
+            <groups/>
+        </role>
+    </roleMap>
+    <history>
+        <historyInfo versionUuid="_a-0000ef63-1cd6-8000-9be8-011c48011c48_168198"/>
+    </history>
+</contentHaul>

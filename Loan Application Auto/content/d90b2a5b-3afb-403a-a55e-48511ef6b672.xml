@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<contentHaul xmlns:a="http://www.appian.com/ae/types/2009">
+    <versionUuid>_a-0000ef63-1cd6-8000-9be8-011c48011c48_168218</versionUuid>
+    <rule>
+        <name>LAA_LoanEligibilityAssessment</name>
+        <uuid>d90b2a5b-3afb-403a-a55e-48511ef6b672</uuid>
+        <description>Determines if an applicant qualifies for a loan based on income, employment status, and credit requirements</description>
+        <parentUuid>39a01ec0-f6ac-4466-9b6d-cfb25708436b</parentUuid>
+        <visibility>
+            <advertise>false</advertise>
+            <hierarchy>true</hierarchy>
+            <indexable>true</indexable>
+            <quota>false</quota>
+            <searchable>true</searchable>
+            <system>false</system>
+            <unlogged>false</unlogged>
+        </visibility>
+        <definition>a!localVariables(
+  local!income: a!defaultValue(ri!annualIncome, 0),
+  local!empType: a!defaultValue(ri!employmentType, ""),
+  local!empDuration: a!defaultValue(ri!employmentDuration, 0),
+  local!creditScore: a!defaultValue(ri!creditScore, 0),
+
+  local!baseScore: 0,
+
+  local!incomeScore: a!match(
+    value: local!income,
+    whenTrue: fv!value &gt;= 75000,
+    then: 50,
+    whenTrue: fv!value &gt;= 50000,
+    then: 40,
+    whenTrue: fv!value &gt;= 30000,
+    then: 25,
+    default: 0
+  ),
+
+  local!employmentTypeScore: a!match(
+    value: lower(trim(local!empType)),
+    equals: "full-time", then: 20,
+    equals: "part-time", then: 10,
+    equals: "contract", then: 5,
+    default: 0
+  ),
+
+  local!employmentDurationScore: a!match(
+    value: local!empDuration,
+    whenTrue: fv!value &gt;= 5,
+    then: 25,
+    whenTrue: fv!value &gt;= 2,
+    then: 15,
+    default: 0
+  ),
+
+  local!creditScorePoints: a!match(
+    value: local!creditScore,
+    whenTrue: fv!value &gt;= 700,
+    then: 50,
+    whenTrue: fv!value &gt;= 650,
+    then: 30,
+    default: 0
+  ),
+
+  local!totalScore: sum({
+    local!baseScore,
+    local!incomeScore,
+    local!employmentTypeScore,
+    local!employmentDurationScore,
+    local!creditScorePoints
+  }),
+
+  if(
+    local!totalScore &gt;= 70,
+    "Eligible for loan",
+    "Not eligible for loan"
+  )
+)
+</definition>
+        <namedTypedValue>
+            <name>annualIncome</name>
+            <description>Applicant's annual income in dollars</description>
+            <type>
+                <name>double</name>
+                <namespace>http://www.w3.org/2001/XMLSchema</namespace>
+            </type>
+        </namedTypedValue>
+        <namedTypedValue>
+            <name>employmentType</name>
+            <description>Type of employment: Full-time, Part-time, or Contract</description>
+            <type>
+                <name>string</name>
+                <namespace>http://www.w3.org/2001/XMLSchema</namespace>
+            </type>
+            <value/>
+        </namedTypedValue>
+        <namedTypedValue>
+            <name>employmentDuration</name>
+            <description>Duration of employment in years</description>
+            <type>
+                <name>double</name>
+                <namespace>http://www.w3.org/2001/XMLSchema</namespace>
+            </type>
+        </namedTypedValue>
+        <namedTypedValue>
+            <name>creditScore</name>
+            <description>Applicant's credit bureau score</description>
+            <type>
+                <name>int</name>
+                <namespace>http://www.w3.org/2001/XMLSchema</namespace>
+            </type>
+        </namedTypedValue>
+        <preferredEditor>legacy</preferredEditor>
+        <offlineEnabled>false</offlineEnabled>
+    </rule>
+    <roleMap public="true">
+        <role inherit="true" allowForAll="false" name="readers">
+            <users/>
+            <groups/>
+        </role>
+        <role inherit="true" allowForAll="false" name="authors">
+            <users/>
+            <groups/>
+        </role>
+        <role inherit="true" allowForAll="false" name="administrators">
+            <users>
+                <userUuid>prabu.murugaiyan@wipro.com</userUuid>
+            </users>
+            <groups/>
+        </role>
+        <role inherit="false" allowForAll="false" name="denyReaders">
+            <users/>
+            <groups/>
+        </role>
+        <role inherit="false" allowForAll="false" name="denyAuthors">
+            <users/>
+            <groups/>
+        </role>
+        <role inherit="false" allowForAll="false" name="denyAdministrators">
+            <users/>
+            <groups/>
+        </role>
+    </roleMap>
+    <history>
+        <historyInfo versionUuid="_a-0000ef63-1cd6-8000-9be8-011c48011c48_168218"/>
+    </history>
+</contentHaul>
