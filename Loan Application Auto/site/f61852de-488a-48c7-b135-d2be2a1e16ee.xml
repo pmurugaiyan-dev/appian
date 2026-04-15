@@ -19,7 +19,7 @@
       <staticName>Loan Officer Dashboard</staticName>
       <urlStub>loan-officer-dashboard</urlStub>
       <uiObject a:uuid="6b41f472-ca7d-4fe7-9f2d-949edb3b6cba" xsi:type="a:ContentFreeformRule"/>
-      <visibilityExpr>fn!true()</visibilityExpr>
+      <visibilityExpr>a!isUserMemberOfGroup(loggedInUser(), {cons!LAA_LOAN_OFFICER_GROUP, cons!LAA_ADMINISTRATORS_GROUP})</visibilityExpr>
       <pageWidth>FULL</pageWidth>
       <areUrlParamsEncrypted>true</areUrlParamsEncrypted>
       <autoContextUpdateEnabled>false</autoContextUpdateEnabled>

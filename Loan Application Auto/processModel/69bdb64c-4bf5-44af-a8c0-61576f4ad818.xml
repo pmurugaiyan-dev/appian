@@ -1780,7 +1780,7 @@
       <notes/>
       <priority id="1"/>
       <form-map/>
-      <isPublic>true</isPublic>
+      <isPublic>false</isPublic>
       <isEPEx>false</isEPEx>
     </pm>
   </process_model_port>
