@@ -415,7 +415,7 @@
         </associatedApplications>
     </application>
     <roleMap>
-        <contentRoleMap public="true">
+        <contentRoleMap public="false">
             <role inherit="false" allowForAll="false" name="readers">
                 <users/>
                 <groups>

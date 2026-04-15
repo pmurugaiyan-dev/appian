@@ -66,11 +66,6 @@
       sortField: #"urn:appian:record-field:v1:8ebce148-70a3-41d6-b517-20281f50cfe1/346f39fe-875f-41f5-a76b-0a932c7b67a1"
     ),
     #"SYSTEM_SYSRULES_gridColumn"(
-      label: "Password",
-      value: a!defaultValue(fv!row[#"urn:appian:record-field:v1:8ebce148-70a3-41d6-b517-20281f50cfe1/2974d51f-891c-4ffb-a685-7e9a9c358b60"], "–"),
-      sortField: #"urn:appian:record-field:v1:8ebce148-70a3-41d6-b517-20281f50cfe1/2974d51f-891c-4ffb-a685-7e9a9c358b60"
-    ),
-    #"SYSTEM_SYSRULES_gridColumn"(
       label: "Last Name",
       value: a!defaultValue(fv!row[#"urn:appian:record-field:v1:8ebce148-70a3-41d6-b517-20281f50cfe1/65b66c82-1b0d-475c-b2b8-46515dd1de47"], "–"),
       sortField: #"urn:appian:record-field:v1:8ebce148-70a3-41d6-b517-20281f50cfe1/65b66c82-1b0d-475c-b2b8-46515dd1de47"
@@ -374,7 +369,7 @@
         <subType>NA</subType>
         <displayNameSource>STATIC</displayNameSource>
         <descriptionSource>STATIC</descriptionSource>
-        <isHidden>false</isHidden>
+        <isHidden>true</isHidden>
       </field>
       <field>
         <uuid>65b66c82-1b0d-475c-b2b8-46515dd1de47</uuid>
